@@ -2287,7 +2287,54 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function buildPrintDoc(banner) {
       return '<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ป้ายราคาสินค้า</title><style>' + collectCss() + '</style><style>' +
         el.dynamicPageStyle.textContent + '</style></head><body>' + (banner ? '<div class="no-print" style="position:sticky;top:0;z-index:10;background:#fef3c7;border-bottom:2px solid #f59e0b;padding:12px 16px;font:700 15px/1.5 Tahoma,sans-serif;color:#78350f;">พร้อมพิมพ์แล้ว — กด <span style="background:#fff;border:1px solid #d97706;border-radius:6px;padding:1px 8px;">Ctrl + P</span> เพื่อสั่งพิมพ์ (ตั้ง Paper size = ' + escapeHtml(getActivePreset().paper) + ', Scale = 100%) เมื่อพิมพ์เสร็จปิดแท็บนี้ได้เลย</div>' : '') +
-        '<div id="printArea">' + el.printArea.innerHTML + '</div>
+        '<div id="printArea">' + el.printArea.innerHTML + '</div></body></html>';
+    }
+    function openPrintTab() {
+      var w = null;
+      try { w = window.open('', '_blank'); } catch (e) { w = null; }
+      if (!w) { showToast('เบราว์เซอร์บล็อกแท็บใหม่ จึงพิมพ์แบบเดิมแทน'); doPrint(); return; }
+      try { w.document.open(); w.document.write('<!DOCTYPE html><meta charset="UTF-8"><title>กำลังเตรียมหน้าพิมพ์...</title><body style="font:16px Tahoma,sans-serif;padding:24px">กำลังเตรียมหน้าพิมพ์...</body>'); w.document.close(); } catch (e) { /* ignore */ }
+      renderPreview();
+      afterFonts(function () {
+        autoFit();
+        try { w.document.open(); w.document.write(buildPrintDoc(true)); w.document.close(); w.focus(); if (renderOpts.test) { renderOpts.test = false; renderPreview(); } }
+        catch (e) { try { w.close(); } catch (e2) { /* ignore */ } showToast('เปิดหน้าพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม ดาวน์โหลด PDF'); }
+      });
+    }
+    function doPrint() {
+      cleanupRaster();
+      renderPreview();
+      afterFonts(function () {
+        autoFit();
+        if (!state.settings.printAsImage) { printViaFrame(); return; }
+        showToast('กำลังเตรียมภาพสำหรับพิมพ์...');
+        buildRasterPages().then(function () { hideToast(); window.print(); })
+          .catch(function () { cleanupRaster(); showToast('สร้างภาพไม่สำเร็จ จะพิมพ์แบบปกติแทน'); window.print(); });
+      });
+    }
+    function triggerPrint() {
+      if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
+      renderOpts.test = false; openPrintTab();
+    }
+    function triggerQuickPrint() {
+      if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
+      renderOpts.test = false; doPrint();
+    }
+    el.btnPrint.addEventListener('click', triggerPrint);
+        el.btnTestPrint.addEventListener('click', function () {
+      renderOpts.test = true; renderPreview(); openPrintTab();
+    });
+    window.addEventListener('afterprint', function () { cleanupRaster(); if (renderOpts.test) { renderOpts.test = false; renderPreview(); } });
+
+    /* ============ Boot ============ */
+    loadState();
+    syncSettingsUI(); syncLogoUI(); refreshIcons();
+    resetForm(); setTab('items');
+    renderAll();
+    afterFonts(function () { renderPreview(); });
+  })();
+  </script>
+
   <!-- Desktop Cat Mascot -->
   <style id="desktopCatStyle">
     #desktopCatMascot {
@@ -2444,53 +2491,5 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   })();
   </script>
   <!-- /Desktop Cat Mascot -->
-
-</body></html>';
-    }
-    function openPrintTab() {
-      var w = null;
-      try { w = window.open('', '_blank'); } catch (e) { w = null; }
-      if (!w) { showToast('เบราว์เซอร์บล็อกแท็บใหม่ จึงพิมพ์แบบเดิมแทน'); doPrint(); return; }
-      try { w.document.open(); w.document.write('<!DOCTYPE html><meta charset="UTF-8"><title>กำลังเตรียมหน้าพิมพ์...</title><body style="font:16px Tahoma,sans-serif;padding:24px">กำลังเตรียมหน้าพิมพ์...</body>'); w.document.close(); } catch (e) { /* ignore */ }
-      renderPreview();
-      afterFonts(function () {
-        autoFit();
-        try { w.document.open(); w.document.write(buildPrintDoc(true)); w.document.close(); w.focus(); if (renderOpts.test) { renderOpts.test = false; renderPreview(); } }
-        catch (e) { try { w.close(); } catch (e2) { /* ignore */ } showToast('เปิดหน้าพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม ดาวน์โหลด PDF'); }
-      });
-    }
-    function doPrint() {
-      cleanupRaster();
-      renderPreview();
-      afterFonts(function () {
-        autoFit();
-        if (!state.settings.printAsImage) { printViaFrame(); return; }
-        showToast('กำลังเตรียมภาพสำหรับพิมพ์...');
-        buildRasterPages().then(function () { hideToast(); window.print(); })
-          .catch(function () { cleanupRaster(); showToast('สร้างภาพไม่สำเร็จ จะพิมพ์แบบปกติแทน'); window.print(); });
-      });
-    }
-    function triggerPrint() {
-      if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
-      renderOpts.test = false; openPrintTab();
-    }
-    function triggerQuickPrint() {
-      if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
-      renderOpts.test = false; doPrint();
-    }
-    el.btnPrint.addEventListener('click', triggerPrint);
-        el.btnTestPrint.addEventListener('click', function () {
-      renderOpts.test = true; renderPreview(); openPrintTab();
-    });
-    window.addEventListener('afterprint', function () { cleanupRaster(); if (renderOpts.test) { renderOpts.test = false; renderPreview(); } });
-
-    /* ============ Boot ============ */
-    loadState();
-    syncSettingsUI(); syncLogoUI(); refreshIcons();
-    resetForm(); setTab('items');
-    renderAll();
-    afterFonts(function () { renderPreview(); });
-  })();
-  </script>
 </body>
 </html>
