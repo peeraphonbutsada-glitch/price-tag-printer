@@ -288,17 +288,36 @@
           </select>
         </div>
 
-        <div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="settingPaperMode" class="block text-xs font-semibold text-slate-600 mb-1">รูปแบบกระดาษพิมพ์</label>
+            <select id="settingPaperMode" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+              <option value="sheet">พิมพ์ลงแผ่น (A4 / A5 / A6 / B5)</option>
+              <option value="roll">ป้ายเดี่ยว / ม้วน (1 ป้าย/หน้า)</option>
+            </select>
+          </div>
+          <div>
+            <label for="settingOrientation" class="block text-xs font-semibold text-slate-600 mb-1">แนวกระดาษ / การวางป้าย</label>
+            <select id="settingOrientation" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+              <option value="portrait">แนวตั้ง (Portrait)</option>
+              <option value="landscape">แนวนอน (Landscape)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="sheetSizeWrap">
           <label for="settingSize" class="block text-xs font-semibold text-slate-600 mb-1">ขนาดป้าย &amp; กระดาษ</label>
           <select id="settingSize" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
-            <optgroup label="ป้ายใหญ่ (A4 / A5 / A6)">
+            <optgroup label="ป้ายใหญ่ (A4 / A5 / A6 / B5)">
               <option value="a4_full">A4 เต็มแผ่น (1 ป้าย/หน้า A4)</option>
-              <option value="a5_on_a4">A5 จัดวางบน A4 (194×136 มม. • 2 ป้าย/หน้า)</option>
+              <option value="a5_on_a4">A5 จัดวางบน A4 (2 ป้าย/หน้า)</option>
               <option value="a5_direct">กระดาษ A5 โดยตรง (1 ป้าย/หน้า A5)</option>
-              <option value="a6_on_a4">A6 จัดวางบน A4 (94×136 มม. • 4 ป้าย/หน้า)</option>
+              <option value="a6_on_a4">A6 จัดวางบน A4 (4 ป้าย/หน้า)</option>
               <option value="a6_direct">กระดาษ A6 โดยตรง (1 ป้าย/หน้า A6)</option>
+              <option value="b5_full">กระดาษ B5 โดยตรง (1 ป้าย/หน้า B5)</option>
             </optgroup>
             <optgroup label="ป้ายชั้นวาง / สติกเกอร์ (บน A4)">
+              <option value="strip_lg">ป้ายรางชั้นแนวยาว 194×42 มม. (6 ป้าย/หน้า)</option>
               <option value="lg">ใหญ่ 92×66 มม. (8 ป้าย/หน้า)</option>
               <option value="md">กลาง 92×52 มม. (10 ป้าย/หน้า)</option>
               <option value="sm">เล็ก 58×33 มม. (24 ป้าย/หน้า)</option>
@@ -309,17 +328,41 @@
           </select>
         </div>
 
+        <div id="rollSizeWrap" class="hidden">
+          <label for="settingRollSize" class="block text-xs font-semibold text-slate-600 mb-1">ขนาดป้ายเดี่ยว / ม้วนสติกเกอร์</label>
+          <select id="settingRollSize" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
+            <option value="roll_50x30">สติกเกอร์ความร้อน 50×30 มม.</option>
+            <option value="roll_40x30">สติกเกอร์ความร้อน 40×30 มม.</option>
+            <option value="roll_60x40">สติกเกอร์ความร้อน 60×40 มม.</option>
+            <option value="roll_58">ม้วนความร้อน 58 มม. (58×40 มม.)</option>
+            <option value="roll_80">ม้วนความร้อน 80 มม. (80×50 มม.)</option>
+            <option value="roll_100x150">สติกเกอร์ใหญ่ 100×150 มม. (4×6 นิ้ว)</option>
+            <option value="roll_custom">กำหนดขนาดป้ายเอง (มม.)</option>
+          </select>
+        </div>
+
         <div id="customSizeBox" class="hidden grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div id="sheetPaperWrap" class="col-span-2">
+            <label for="settingSheetPaper" class="block text-xs font-semibold text-slate-600 mb-1">ขนาดแผ่นกระดาษที่ใช้จัดวาง</label>
+            <select id="settingSheetPaper" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white">
+              <option value="A4">กระดาษ A4 (210×297 มม.)</option>
+              <option value="A5">กระดาษ A5 (148×210 มม.)</option>
+              <option value="A6">กระดาษ A6 (105×148 มม.)</option>
+              <option value="B5">กระดาษ B5 (176×250 มม.)</option>
+            </select>
+          </div>
           <div>
             <label for="settingCustomW" class="block text-xs font-semibold text-slate-600 mb-1">ความกว้างป้าย (มม.)</label>
-            <input id="settingCustomW" type="number" min="30" max="194" value="90" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white" />
+            <input id="settingCustomW" type="number" min="25" max="280" value="90" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white" />
           </div>
           <div>
             <label for="settingCustomH" class="block text-xs font-semibold text-slate-600 mb-1">ความสูงป้าย (มม.)</label>
-            <input id="settingCustomH" type="number" min="25" max="280" value="60" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white" />
+            <input id="settingCustomH" type="number" min="20" max="300" value="60" class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg bg-white" />
           </div>
-          <p class="col-span-2 text-[11px] text-slate-500">ระบบจัดวางลงกระดาษ A4 อัตโนมัติ (ขนาดเกิน 194×280 มม. จะถูกปรับให้พอดี)</p>
+          <p id="customSizeHint" class="col-span-2 text-[11px] text-slate-500">ระบบจัดวางลงแผ่นกระดาษอัตโนมัติ (ปรับขนาดให้พอดีพื้นที่พิมพ์)</p>
         </div>
+
+        <p id="presetMetaInfo" class="text-[11px] font-medium text-indigo-700 bg-indigo-50/80 border border-indigo-100 rounded-lg px-2.5 py-1.5"></p>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -332,27 +375,13 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label for="settingCurrency" class="block text-xs font-semibold text-slate-600 mb-1">รูปแบบราคา</label>
-            <select id="settingCurrency" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-              <option value=".-">1,590.- (มาตรฐานไทย)</option>
-              <option value="฿">฿1,590 (สัญลักษณ์บาท)</option>
-              <option value="บาท">1,590 บาท</option>
-            </select>
-          </div>
-          <div>
-            <label for="settingAccent" class="block text-xs font-semibold text-slate-600 mb-1">สีเน้นเพิ่มเติม (ถ้าต้องการ)</label>
-            <div class="flex items-center gap-2 mt-1">
-              <input id="settingAccent" type="color" value="#29b6f6" class="w-10 h-9 p-0.5 rounded border border-slate-300 cursor-pointer" />
-              <div class="flex gap-1.5" id="colorPresets">
-                <button type="button" data-color="#29b6f6" class="w-6 h-6 rounded-full border border-slate-300 cursor-pointer" style="background:#29b6f6" title="ฟ้า" aria-label="ฟ้า"></button>
-                <button type="button" data-color="#e11d48" class="w-6 h-6 rounded-full border border-slate-300 cursor-pointer" style="background:#e11d48" title="แดง" aria-label="แดง"></button>
-                <button type="button" data-color="#5b3ea8" class="w-6 h-6 rounded-full border border-slate-300 cursor-pointer" style="background:#5b3ea8" title="ม่วง" aria-label="ม่วง"></button>
-                <button type="button" data-color="#0f172a" class="w-6 h-6 rounded-full border border-slate-300 cursor-pointer" style="background:#0f172a" title="ดำ" aria-label="ดำ"></button>
-              </div>
-            </div>
-          </div>
+        <div>
+          <label for="settingCurrency" class="block text-xs font-semibold text-slate-600 mb-1">รูปแบบราคา</label>
+          <select id="settingCurrency" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value=".-">1,590.- (มาตรฐานไทย)</option>
+            <option value="฿">฿1,590 (สัญลักษณ์บาท)</option>
+            <option value="บาท">1,590 บาท</option>
+          </select>
         </div>
 
         <div class="rounded-xl border border-slate-200 p-3 space-y-2">
@@ -393,7 +422,7 @@
                 <input id="settingQrUrl" type="text" placeholder="https://ร้านของคุณ.com/p/{sku}" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                 <p class="text-[11px] text-slate-500 mt-1">ใส่ {sku} {serial} {name} {price} ในลิงก์ได้ ระบบจะแทนค่าให้แต่ละป้าย ลิงก์ที่สั้นสแกนง่ายกว่า</p>
               </div>
-              <p class="text-[11px] text-slate-500">QR ใช้พื้นที่มากกว่าบาร์โค้ด จึงไม่แสดงบนป้ายขนาดเล็ก (สูงไม่เกิน 45 มม.)</p>
+              <p class="text-[11px] text-slate-500">QR และบาร์โค้ดจะปรับขนาดตามพื้นที่จริงของป้าย และแสดงอัตโนมัติเมื่อขนาดป้ายกว้างและสูงเพียงพอต่อการสแกน</p>
             </div>
           </div>
           <label class="flex items-center justify-between cursor-pointer"><span class="text-sm text-slate-700 font-medium">แสดง % ส่วนลด (เมื่อมีราคาปกติ)</span><input id="toggleDiscount" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" /></label>
@@ -423,6 +452,15 @@
             </div>
           </div>
           <p class="text-[11px] text-slate-500 -mt-2">ค่าบวก = ขยับไปทางขวา / ลงล่าง ใช้ชดเชยเมื่อเครื่องพิมพ์พิมพ์เยื้องจากแผ่นสติกเกอร์</p>
+          <div class="pt-2 border-t border-slate-100">
+            <label class="flex items-center justify-between gap-3 cursor-pointer">
+              <div>
+                <span class="block text-sm text-slate-700 font-medium">พิมพ์เป็นภาพความคมชัดสูง (Raster)</span>
+                <span class="block text-[11px] text-slate-500">ช่วยแก้ปัญหาฟอนต์ไทยหรือแถบสีพิมพ์ไม่ออกบนบางเครื่องพิมพ์/เบราว์เซอร์</span>
+              </div>
+              <input id="togglePrintAsImage" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 shrink-0" />
+            </label>
+          </div>
           <button id="btnTestPrint" type="button" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition cursor-pointer">
             <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์หน้าทดสอบการจัดวาง (เฉพาะกรอบ)
           </button>
@@ -495,8 +533,8 @@
 
       <p class="text-xs text-slate-600 leading-relaxed">
         หรือคัดลอกจาก Excel / Google Sheets มาวางด้านล่าง 1 สินค้าต่อ 1 บรรทัด ลำดับคอลัมน์:<br />
-        <strong class="text-slate-800">ชื่อสินค้า, ราคา, ราคาเดิม, หน่วย, รหัสสินค้า, จำนวนป้าย, หัวป้าย</strong><br />
-        <span class="text-slate-500">ชื่อที่มีจุลภาคให้ใส่เครื่องหมายคำพูดครอบ เช่น "ตู้, 3 บาน" • แถวหัวตารางจะถูกข้ามอัตโนมัติ</span>
+        <strong class="text-slate-800">ชื่อสินค้า, ราคา, ราคาเดิม, หน่วย, รหัสสินค้า, จำนวนป้าย, หัวป้าย, โหมด S/N, Serial Number, รายละเอียดสินค้า</strong><br />
+        <span class="text-slate-500">คอลัมน์หลัง ๆ เว้นว่างได้ (รองรับไฟล์ 7–9 คอลัมน์เดิม) • ชื่อที่มีจุลภาคให้ใส่เครื่องหมายคำพูดครอบ • แถวหัวตารางจะถูกข้ามอัตโนมัติ</span>
       </p>
 
       <textarea id="importTextarea" rows="6" class="w-full p-3 text-xs font-mono border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="วางทีวี 120 รุ่น TV-04 สีวอลนัท, 1590, 2000, ชิ้น, 04-0010-03, 1, BEST SELLER
@@ -603,20 +641,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ];
 
     // Layout presets (all sizes in mm). Verified to fit inside the printable area.
+    var PAPER_SIZES = {
+      A4: { w: 210, h: 297, pad: 8 },
+      A5: { w: 148, h: 210, pad: 6 },
+      A6: { w: 105, h: 148, pad: 5 },
+      B5: { w: 176, h: 250, pad: 7 }
+    };
     var SIZE_PRESETS = {
       a4_full:   { paper: 'A4', paperW: 210, paperH: 297, padMm: 8,  cols: 1, rows: 1, widthMm: 194, heightMm: 280, gapMm: 0, fontScale: 2.5 },
       a5_on_a4:  { paper: 'A4', paperW: 210, paperH: 297, padMm: 8,  cols: 1, rows: 2, widthMm: 194, heightMm: 136, gapMm: 6, fontScale: 1.8 },
       a5_direct: { paper: 'A5', paperW: 148, paperH: 210, padMm: 6,  cols: 1, rows: 1, widthMm: 136, heightMm: 196, gapMm: 0, fontScale: 1.85 },
       a6_on_a4:  { paper: 'A4', paperW: 210, paperH: 297, padMm: 8,  cols: 2, rows: 2, widthMm: 94,  heightMm: 136, gapMm: 5, fontScale: 1.5 },
       a6_direct: { paper: 'A6', paperW: 105, paperH: 148, padMm: 5,  cols: 1, rows: 1, widthMm: 95,  heightMm: 137, gapMm: 0, fontScale: 1.5 },
+      b5_full:   { paper: 'B5', paperW: 176, paperH: 250, padMm: 7,  cols: 1, rows: 1, widthMm: 162, heightMm: 235, gapMm: 0, fontScale: 2.15 },
+      strip_lg:  { paper: 'A4', paperW: 210, paperH: 297, padMm: 8,  cols: 1, rows: 6, widthMm: 194, heightMm: 42,  gapMm: 4, fontScale: 1.0 },
       lg:        { paper: 'A4', paperW: 210, paperH: 297, padMm: 10, cols: 2, rows: 4, widthMm: 92,  heightMm: 66,  gapMm: 4, fontScale: 1.02 },
       md:        { paper: 'A4', paperW: 210, paperH: 297, padMm: 10, cols: 2, rows: 5, widthMm: 92,  heightMm: 52,  gapMm: 4, fontScale: 0.90 },
       sm:        { paper: 'A4', paperW: 210, paperH: 297, padMm: 8,  cols: 3, rows: 8, widthMm: 58,  heightMm: 33,  gapMm: 3, fontScale: 0.68 }
+    };
+    var ROLL_PRESETS = {
+      roll_50x30:   { label: '50×30 มม.', widthMm: 50, heightMm: 30 },
+      roll_40x30:   { label: '40×30 มม.', widthMm: 40, heightMm: 30 },
+      roll_60x40:   { label: '60×40 มม.', widthMm: 60, heightMm: 40 },
+      roll_58:      { label: 'ม้วน 58×40 มม.', widthMm: 58, heightMm: 40 },
+      roll_80:      { label: 'ม้วน 80×50 มม.', widthMm: 80, heightMm: 50 },
+      roll_100x150: { label: '100×150 มม.', widthMm: 100, heightMm: 150 }
     };
 
     var DEFAULT_SETTINGS = {
       shopName: 'อภิโชค ดีไซน์ เฟอร์นิเจอร์',
       slogan: 'คุ้มค่า ทุกราคาที่จ่าย',
+      paperMode: 'sheet', orientation: 'portrait', sheetPaper: 'A4', rollSize: 'roll_50x30',
       size: 'a6_on_a4', customW: 90, customH: 60,
       theme: 'promo_red', currency: '.-', accent: '#29b6f6',
       showLogo: true, showSlogan: true, codeType: 'barcode', qrMode: 'info', qrUrl: '', showCutLines: true,
@@ -636,9 +691,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ['dynamicPageStyle', 'tabItemsBtn', 'tabDesignBtn', 'tabPrintBtn', 'tabItemCount', 'panelItems', 'panelDesign', 'panelPrint',
      'productForm', 'formTitle', 'formError', 'btnCancelEdit', 'btnSubmitProduct', 'editId', 'inputName', 'inputPrice', 'inputOldPrice',
      'inputUnit', 'inputSku', 'inputQty', 'inputSerialMode', 'serialAutoWrap', 'serialListWrap', 'inputSerialStart', 'inputSerialList', 'serialHint', 'inputBadge', 'inputDetails', 'inputImageFile', 'productImgPreview', 'productImgEmpty', 'btnClearProductImg', 'selectAllCheckbox', 'productListContainer', 'listSearch', 'btnResetSample', 'btnClearAll',
-     'settingShopName', 'settingSlogan', 'settingSize', 'customSizeBox', 'settingCustomW', 'settingCustomH', 'settingTheme', 'settingCurrency',
-     'settingAccent', 'colorPresets', 'toggleLogo', 'toggleSlogan', 'settingCodeType', 'qrOptions', 'settingQrMode', 'qrUrlBox', 'settingQrUrl', 'toggleDiscount', 'toggleCutLines', 'toggleDate', 'toggleDecimals',
-     'settingStartSlot', 'settingOffsetX', 'settingOffsetY', 'btnTestPrint', 'tipPaper', 'logoFile', 'btnLogoReset', 'logoPreviewImg', 'headerLogoImg',
+     'settingShopName', 'settingSlogan', 'settingPaperMode', 'settingOrientation', 'sheetSizeWrap', 'rollSizeWrap', 'settingSize', 'settingRollSize', 'customSizeBox', 'sheetPaperWrap', 'settingSheetPaper', 'settingCustomW', 'settingCustomH', 'customSizeHint', 'presetMetaInfo', 'settingTheme', 'settingCurrency',
+     'toggleLogo', 'toggleSlogan', 'settingCodeType', 'qrOptions', 'settingQrMode', 'qrUrlBox', 'settingQrUrl', 'toggleDiscount', 'toggleCutLines', 'toggleDate', 'toggleDecimals',
+     'settingStartSlot', 'settingOffsetX', 'settingOffsetY', 'togglePrintAsImage', 'btnTestPrint', 'tipPaper', 'logoFile', 'btnLogoReset', 'logoPreviewImg', 'headerLogoImg',
      'summaryBadge', 'preflight', 'printArea', 'btnPrint', 'btnDownloadPdf', 'btnOpenImport', 'importModal', 'btnCloseImport', 'btnCancelImport',
      'btnConfirmImport', 'importTextarea', 'importReplaceCheckbox', 'importFile', 'btnDownloadTemplate', 'btnExportCsv', 'toast', 'toastMsg', 'toastAction',
      'scanSyncInput', 'btnScanSync', 'btnCameraScan', 'scanSyncStatus', 'cameraScanModal', 'btnCloseCameraScan', 'cameraScanWrap', 'cameraScanVideo', 'cameraScanHint', 'btnFlipCamera', 'btnPickQrImage', 'cameraScanFile', 'cameraScanManual', 'btnCameraScanManual'
@@ -711,6 +766,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             state.settings = Object.assign({}, DEFAULT_SETTINGS, parsed.settings || {});
             if (parsed.settings && parsed.settings.codeType === undefined && parsed.settings.showBarcode === false) state.settings.codeType = 'none';
             if (!SIZE_PRESETS[state.settings.size] && state.settings.size !== 'custom') state.settings.size = DEFAULT_SETTINGS.size;
+            if (state.settings.paperMode !== 'roll') state.settings.paperMode = 'sheet';
+            if (state.settings.orientation !== 'landscape') state.settings.orientation = 'portrait';
+            if (!PAPER_SIZES[state.settings.sheetPaper]) state.settings.sheetPaper = 'A4';
+            if (!ROLL_PRESETS[state.settings.rollSize] && state.settings.rollSize !== 'roll_custom') state.settings.rollSize = DEFAULT_SETTINGS.rollSize;
             if (!VALID_THEMES[state.settings.theme]) state.settings.theme = DEFAULT_SETTINGS.theme;
           } else { state.products = clone(SAMPLE_PRODUCTS); }
         } else { state.products = clone(SAMPLE_PRODUCTS); }
@@ -743,16 +802,67 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     function getActivePreset() {
       var s = state.settings;
-      if (s.size === 'custom') {
-        var w = clamp(toNum(s.customW, 90), 30, 194);
-        var h = clamp(toNum(s.customH, 60), 25, 280);
-        var gap = 4;
-        var cols = Math.max(1, Math.floor((194 + gap) / (w + gap)));
-        var rows = Math.max(1, Math.floor((280 + gap) / (h + gap)));
-        var fontScale = clamp(Math.min(w / 85, h / 55), 0.65, 2.1);
-        return { paper: 'A4', paperW: 210, paperH: 297, padMm: 8, cols: cols, rows: rows, widthMm: w, heightMm: h, gapMm: gap, fontScale: fontScale };
+      var orient = s.orientation === 'landscape' ? 'landscape' : 'portrait';
+      if (s.paperMode === 'roll') {
+        var rp = ROLL_PRESETS[s.rollSize];
+        var rawW = rp ? rp.widthMm : clamp(toNum(s.customW, 50), 25, 220);
+        var rawH = rp ? rp.heightMm : clamp(toNum(s.customH, 30), 20, 300);
+        var pW = orient === 'landscape' ? rawH : rawW;
+        var pH = orient === 'landscape' ? rawW : rawH;
+        var padR = 1;
+        var tagW = Math.max(20, pW - padR * 2);
+        var tagH = Math.max(16, pH - padR * 2);
+        var rScale = clamp(Math.min(tagW / 85, tagH / 55), 0.56, 2.4);
+        return {
+          paper: 'ป้ายเดี่ยว ' + pW + '×' + pH + ' มม.',
+          paperW: pW, paperH: pH, padMm: padR,
+          cols: 1, rows: 1, widthMm: tagW, heightMm: tagH, gapMm: 0,
+          fontScale: rScale, orientation: orient, isRoll: true
+        };
       }
-      return SIZE_PRESETS[s.size] || SIZE_PRESETS.a6_on_a4;
+      if (s.size === 'custom') {
+        var spName = PAPER_SIZES[s.sheetPaper] ? s.sheetPaper : 'A4';
+        var sp = PAPER_SIZES[spName];
+        var cpW = orient === 'landscape' ? sp.h : sp.w;
+        var cpH = orient === 'landscape' ? sp.w : sp.h;
+        var cPad = sp.pad;
+        var usableW = cpW - cPad * 2;
+        var usableH = cpH - cPad * 2;
+        var w = clamp(toNum(s.customW, 90), 25, usableW);
+        var h = clamp(toNum(s.customH, 60), 20, usableH);
+        var gap = 4;
+        var cols = Math.max(1, Math.floor((usableW + gap) / (w + gap)));
+        var rows = Math.max(1, Math.floor((usableH + gap) / (h + gap)));
+        var fontScale = clamp(Math.min(w / 85, h / 55), 0.58, 2.4);
+        return {
+          paper: spName, paperW: cpW, paperH: cpH, padMm: cPad,
+          cols: cols, rows: rows, widthMm: w, heightMm: h, gapMm: gap,
+          fontScale: fontScale, orientation: orient, isRoll: false
+        };
+      }
+      var base = SIZE_PRESETS[s.size] || SIZE_PRESETS.a6_on_a4;
+      var out = Object.assign({}, base, { orientation: orient, isRoll: false });
+      if (orient === 'landscape') {
+        out.paperW = base.paperH;
+        out.paperH = base.paperW;
+        if (base.cols === 1 && base.rows === 1) {
+          out.widthMm = base.heightMm;
+          out.heightMm = base.widthMm;
+        } else if (s.size === 'a5_on_a4') {
+          out.cols = 2; out.rows = 1; out.widthMm = 138; out.heightMm = 194; out.gapMm = 5;
+        } else if (s.size === 'a6_on_a4') {
+          out.cols = 2; out.rows = 2; out.widthMm = 138; out.heightMm = 94; out.gapMm = 5;
+        } else if (s.size === 'strip_lg') {
+          out.widthMm = 280; out.heightMm = 42;
+          out.cols = 1; out.rows = Math.max(1, Math.floor((out.paperH - out.padMm * 2 + out.gapMm) / (out.heightMm + out.gapMm)));
+        } else {
+          var lUsableW = out.paperW - out.padMm * 2;
+          var lUsableH = out.paperH - out.padMm * 2;
+          out.cols = Math.max(1, Math.floor((lUsableW + out.gapMm) / (out.widthMm + out.gapMm)));
+          out.rows = Math.max(1, Math.floor((lUsableH + out.gapMm) / (out.heightMm + out.gapMm)));
+        }
+      }
+      return out;
     }
 
     /* ============ Code 128 (Set B) barcode — scannable ============ */
@@ -881,201 +991,296 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" style="width:' + mm + 'mm;height:' + mm + 'mm;display:block;flex-shrink:0;background:#fff;"><rect width="' + total + '" height="' + total + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
     }
 
-    /* ============ Tag templates ============ */
+    /* ============ Tag templates (Adaptive Layout Engine) ============ */
+    function classifyTagShape(preset) {
+      var w = toNum(preset && preset.widthMm, 90);
+      var h = toNum(preset && preset.heightMm, 60);
+      var ratio = h > 0 ? (w / h) : 1;
+      var area = w * h;
+      var isStrip = ratio >= 2.1 && h <= 65;
+      var isTall = !isStrip && ratio <= 0.72;
+      var isMicro = !isStrip && (area < 1950 || h <= 34 || w <= 46);
+      var shape = isStrip ? 'strip' : (isMicro ? 'micro' : (isTall ? 'tall' : (area >= 12000 ? 'poster' : (area <= 4400 ? 'compact' : 'standard'))));
+      var sc = isStrip
+        ? clamp(Math.min(h / 42, w / 115), 0.65, 1.55)
+        : clamp(Math.min(w / 85, h / 56), 0.56, 2.55);
+      if (!isStrip && preset && preset.fontScale) sc = clamp((sc + preset.fontScale) / 2, 0.56, 2.55);
+      var canBarcode = isStrip ? (w >= 72 && h >= 26) : (w >= 48 && h >= 36);
+      var canQr = isStrip ? (w >= 75 && h >= 26) : (w >= 44 && h >= 34);
+      var qrMm = isStrip
+        ? clamp(Math.min(h * 0.52, w * 0.16), 11, 24)
+        : clamp(Math.min(w * 0.25, h * 0.22), 11, 26);
+      var barcodeH = isStrip
+        ? clamp(Math.round(h * 0.34), 10, 24)
+        : clamp(Math.round(16 * sc), 10, 30);
+      var barcodeW = isStrip ? '100%' : (isTall && w < 70 ? '90%' : '68%');
+      var showImg = isStrip ? (w >= 98 && h >= 30) : (w >= 48 && h >= 36);
+      var imgMode = isStrip ? 'strip' : (w < 68 && h >= 52 ? 'top' : 'side');
+      return {
+        shape: shape, w: w, h: h, ratio: ratio, area: area, sc: sc,
+        isStrip: isStrip, isTall: isTall, isMicro: isMicro,
+        canBarcode: canBarcode, canQr: canQr, qrMm: qrMm,
+        barcodeH: barcodeH, barcodeW: barcodeW, showImg: showImg, imgMode: imgMode
+      };
+    }
+
+    var TAG_THEMES = {
+      promo_red: {
+        border: '#dc2626', bg: '#ffffff',
+        headBg: '#dc2626', headBorder: '#facc15', subColor: '#fde047', subLabel: 'PROMOTION',
+        headText: '#ffffff', defaultBadge: 'ราคาโปรโมชั่น',
+        nameColor: '#0f172a', priceColor: '#dc2626',
+        pillBg: '#fef08a', pillText: '#b91c1c', pillBorder: '#facc15',
+        oldLabel: 'ราคาปกติ', saveLabel: 'ประหยัด',
+        footBg: '#dc2626', footText: '#ffffff', footTagColor: '#fde047', footTag: 'HOT DEAL',
+        logoFilter: ''
+      },
+      clearance_yellow: {
+        border: '#ca8a04', bg: '#fefce8',
+        headBg: '#facc15', headBorder: '#111827', subColor: '#b91c1c', subLabel: 'CLEARANCE SALE',
+        headText: '#111827', defaultBadge: 'สินค้าเคลียร์สต็อก',
+        nameColor: '#111827', priceColor: '#b91c1c',
+        pillBg: '#dc2626', pillText: '#ffffff', pillBorder: '#991b1b',
+        oldLabel: 'ราคาเดิม', saveLabel: 'ลดพิเศษ',
+        footBg: '#111827', footText: '#facc15', footTagColor: '#ffffff', footTag: 'จำนวนจำกัด',
+        logoFilter: ''
+      },
+      serial_bw: {
+        border: '#0f172a', bg: '#ffffff',
+        headBg: '#0f172a', headBorder: '#334155', subColor: '#cbd5e1', subLabel: 'SERIAL NUMBER TAG',
+        headText: '#ffffff', defaultBadge: 'ซีเรียลนัมเบอร์',
+        nameColor: '#000000', priceColor: '#000000',
+        pillBg: '#0f172a', pillText: '#ffffff', pillBorder: '#0f172a',
+        oldLabel: 'ปกติ', saveLabel: 'ประหยัด',
+        footBg: '#f8fafc', footText: '#0f172a', footTagColor: '#334155', footTag: '', footBorderTop: '1.5px solid #0f172a',
+        logoFilter: 'filter:grayscale(100%);'
+      },
+      recommended_purple: {
+        border: '#6d28d9', bg: '#ffffff',
+        headBg: 'linear-gradient(90deg,#5b21b6,#7c3aed)', headBorder: '#ddd6fe', subColor: '#e9d5ff', subLabel: 'RECOMMENDED',
+        headText: '#ffffff', defaultBadge: 'สินค้าแนะนำ',
+        nameColor: '#1e1b4b', priceColor: '#6d28d9',
+        pillBg: '#f3e8ff', pillText: '#6d28d9', pillBorder: '#c4b5fd',
+        oldLabel: 'ปกติ', saveLabel: 'ลด',
+        footBg: '#5b21b6', footText: '#ffffff', footTagColor: '#e9d5ff', footTag: 'BEST CHOICE',
+        logoFilter: ''
+      }
+    };
+
     function buildTagHtml(item, preset) {
-      var s = state.settings, sc = preset.fontScale;
+      var s = state.settings;
+      var L = classifyTagShape(preset);
+      var sc = L.sc;
+      var th = TAG_THEMES[s.theme] || TAG_THEMES.promo_red;
+      var isSerialTheme = s.theme === 'serial_bw';
+      var isRecTheme = s.theme === 'recommended_purple';
+
       var hasOld = hasOldPrice(item);
       var savings = hasOld ? (Number(item.oldPrice) - Number(item.price)) : 0;
       var pct = discountPct(item);
-      var pctTxt = (s.showDiscount && pct > 0) ? ' (ลด ' + pct + '%)' : '';
+      var pctBadgeHtml = (s.showDiscount && pct > 0)
+        ? '<span style="display:inline-block;background:' + th.pillBg + ';color:' + th.pillText + ';border:1px solid ' + th.pillBorder + ';border-radius:999px;padding:0 ' + Math.max(4, Math.round(5 * sc)) + 'px;font-weight:800;font-size:' + Math.max(7, Math.round(8.5 * sc)) + 'px;line-height:1.45;white-space:nowrap;vertical-align:middle;">-' + pct + '%</span>'
+        : '';
       var todayStr = s.showDate ? todayThai() : '';
-      var isTiny = preset.heightMm <= 45;
-      var logoH = Math.max(16, Math.round(30 * sc));
-      var barcodeH = isTiny ? 12 : Math.round(16 * sc);
+      var logoH = L.isMicro ? Math.max(12, Math.round(20 * sc)) : Math.max(15, Math.round(28 * sc));
       var unitTxt = escapeHtml(item.unit || 'ชิ้น');
       var priceStr = formatPriceDisplay(item.price);
       var nameHtml = escapeHtml(item.name);
       var badgeRaw = item.badge || '';
       var codeType = s.codeType || (s.showBarcode === false ? 'none' : 'barcode');
-      var showBarcodeNow = codeType === 'barcode' && item.sku && !isTiny && isCode128Ok(item.sku);
-      var qrMm = clamp(preset.heightMm * 0.23, 15, 26);
-      var qrText = (codeType === 'qr' && !isTiny) ? qrPayload(item) : '';
-      var qrHtml = qrText ? generateQrSvg(qrText, qrMm) : '';
+      var activeSerial = String(item._tagSerial !== undefined ? item._tagSerial : (item.serial || '')).trim();
+
+      var showSkuBarcode = !isSerialTheme && codeType === 'barcode' && item.sku && L.canBarcode && isCode128Ok(item.sku);
+      var showSerialBarcode = isSerialTheme && codeType === 'barcode' && activeSerial && L.canBarcode && isCode128Ok(activeSerial);
+      var qrText = (codeType === 'qr' && L.canQr) ? qrPayload(item) : '';
+      var qrHtml = qrText ? generateQrSvg(qrText, L.qrMm) : '';
       var sloganText = s.showSlogan && s.slogan ? escapeHtml(s.slogan) : '';
       var shopHtml = escapeHtml(s.shopName);
-
-      var logoImgHtml = s.showLogo
-        ? '<img src="' + logoSrc + '" alt="" style="height:' + logoH + 'px;width:auto;max-width:46%;object-fit:contain;display:block;" />'
-        : '';
-
-      // price element that auto-shrinks to fit its box (see autoFit)
-      function priceHtml(px, style) {
-        return '<div data-fit style="width:100%;box-sizing:border-box;overflow:hidden;white-space:nowrap;font-size:' + px + 'px;line-height:1.15;' + style + '">' +
-          priceStr + '<span style="font-size:.33em;font-weight:700;color:#475569;margin-left:2px;font-style:normal;letter-spacing:0;">/' + unitTxt + '</span></div>';
-      }
-      var clamp2 = 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;';
-
       var detailsHtml = item.details ? escapeHtml(item.details) : '';
       var prodImgSrc = safeImgData(item.image);
 
-      /* 1. ป้ายแดง "ราคาโปรโมชั่น" */
-      if (s.theme === 'promo_red') {
-        var padR = isTiny ? 1.5 : Math.round(3 * sc);
+      function priceHtml(px, extraStyle) {
+        return '<div data-fit data-price style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:' + px + 'px;line-height:1.1;' + (extraStyle || '') + '">' +
+          priceStr + '<span style="font-size:.34em;font-weight:700;color:#475569;margin-left:2px;font-style:normal;letter-spacing:0;">/' + unitTxt + '</span></div>';
+      }
+
+      var headerPadV = L.isMicro ? 3 : Math.max(4, Math.round(4.5 * sc));
+      var headerPadH = L.isMicro ? 5 : Math.max(5, Math.round(7 * sc));
+      var showSubHeader = !L.isMicro || L.h >= 33;
+      var headerHtml =
+        '<div style="background:' + th.headBg + ';border-bottom:' + (L.isMicro ? 2 : Math.max(2, Math.round(3 * sc))) + 'px solid ' + th.headBorder + ';padding:' + headerPadV + 'px ' + headerPadH + 'px;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-shrink:0;">' +
+          '<div style="min-width:0;flex:1;">' +
+            (showSubHeader ? '<div data-sub style="font-size:' + Math.max(6.5, Math.round(8 * sc)) + 'px;font-weight:800;color:' + th.subColor + ';line-height:1.2;letter-spacing:0.45px;">' + th.subLabel + '</div>' : '') +
+            '<div data-fit style="font-size:' + Math.max(9.5, Math.round((isSerialTheme ? 14 : 15.5) * sc)) + 'px;font-weight:800;color:' + th.headText + ';line-height:1.2;white-space:nowrap;overflow:hidden;">' + escapeHtml(badgeRaw || th.defaultBadge) + '</div>' +
+          '</div>' +
+          (s.showLogo
+            ? '<div style="background:#ffffff;border-radius:4px;padding:1.5px 4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="' + logoSrc + '" alt="" style="height:' + Math.round(logoH * 0.82) + 'px;width:auto;max-width:' + Math.round(44 * sc) + 'px;object-fit:contain;display:block;' + th.logoFilter + '" /></div>'
+            : '<span style="font-size:' + Math.max(7.5, Math.round(9 * sc)) + 'px;color:' + th.headText + ';font-weight:700;flex-shrink:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + shopHtml + '</span>') +
+        '</div>';
+
+      var footerPadV = L.isMicro ? 2 : Math.max(2.5, Math.round(3 * sc));
+      var footerPadH = L.isMicro ? 5 : Math.max(5, Math.round(6 * sc));
+      var footerRight = isSerialTheme ? todayStr : th.footTag;
+      var footerHtml =
+        '<div style="background:' + th.footBg + ';color:' + th.footText + ';' + (th.footBorderTop ? 'border-top:' + th.footBorderTop + ';' : '') + 'padding:' + footerPadV + 'px ' + footerPadH + 'px;display:flex;justify-content:space-between;align-items:center;gap:4px;flex-shrink:0;">' +
+          '<span data-sub style="font-size:' + Math.max(7, Math.round(9.5 * sc)) + 'px;font-weight:800;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (sloganText || shopHtml) + '</span>' +
+          (footerRight ? '<span data-sub style="font-size:' + Math.max(6.5, Math.round(8 * sc)) + 'px;font-weight:700;color:' + th.footTagColor + ';white-space:nowrap;flex-shrink:0;">' + escapeHtml(footerRight) + '</span>' : '') +
+        '</div>';
+
+      var oldPriceBlock = hasOld
+        ? '<div data-sub style="display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-size:' + Math.max(7, Math.round(8.5 * sc)) + 'px;color:#334155;line-height:1.3;">' +
+            '<span>' + th.oldLabel + ' <span style="text-decoration:line-through;color:#64748b;">' + formatPriceDisplay(item.oldPrice) + '</span></span>' +
+            '<span style="font-weight:800;color:' + th.priceColor + ';">' + th.saveLabel + ' ' + formatPriceDisplay(savings) + '</span>' +
+            pctBadgeHtml +
+          '</div>'
+        : '';
+
+      var snBoxHtml = isSerialTheme
+        ? '<div style="border:1.5px solid #0f172a;border-radius:4px;padding:' + Math.max(2, Math.round(3 * sc)) + 'px ' + Math.max(4, Math.round(6 * sc)) + 'px;background:#f8fafc;margin:1px 0;">' +
+            '<div data-sub style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;font-weight:700;color:#334155;">' +
+              '<span>S/N</span>' +
+              (item.sku ? '<span style="font-family:monospace,Sarabun,sans-serif;color:#475569;">SKU: ' + escapeHtml(item.sku) + '</span>' : '') +
+            '</div>' +
+            '<div data-fit style="font-family:monospace,Sarabun,sans-serif;font-size:' + Math.max(9, Math.round(12.5 * sc)) + 'px;font-weight:800;color:#000000;white-space:nowrap;overflow:hidden;">' + escapeHtml(activeSerial || 'ยังไม่ระบุ S/N') + '</div>' +
+            (showSerialBarcode ? '<div data-barcode style="margin-top:2px;">' + generateBarcodeSvg(activeSerial, Math.max(9, L.barcodeH - 2), L.barcodeW, true) + '</div>' : '') +
+          '</div>'
+        : '';
+
+      var imgBoxInner = prodImgSrc
+        ? '<img src="' + prodImgSrc + '" alt="" style="width:100%;height:100%;object-fit:contain;display:block;" />'
+        : '<div style="font-size:' + Math.max(7, Math.round(8 * sc)) + 'px;color:#7c3aed;text-align:center;line-height:1.2;padding:3px;">รูปสินค้า</div>';
+
+      /* --- Layout A: Horizontal Strip (ป้ายแนวยาว/ป้ายรางชั้น กว้าง >= 2.1x สูง) --- */
+      if (L.isStrip) {
+        var stripPadV = Math.max(1.2, Math.round(clamp(L.h * 0.05, 1.2, 3.2) * 10) / 10);
+        var stripPadH = Math.max(2, Math.round(clamp(L.w * 0.025, 2, 5) * 10) / 10);
+        var stripBarcodeVal = showSerialBarcode ? activeSerial : (showSkuBarcode ? item.sku : '');
+        var codeColHtml = '';
+        if (qrHtml) {
+          codeColHtml = '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;padding-left:4px;border-left:1px dashed #cbd5e1;">' + qrHtml + '</div>';
+        } else if (stripBarcodeVal) {
+          codeColHtml = '<div data-barcode style="width:' + Math.round(clamp(L.w * 0.24, 28, 46)) + 'mm;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;padding-left:4px;border-left:1px dashed #cbd5e1;">' + generateBarcodeSvg(stripBarcodeVal, L.barcodeH, '100%', showSerialBarcode) + '</div>';
+        }
+        var stripImgHtml = (isRecTheme && L.showImg)
+          ? '<div style="width:' + Math.round(clamp(L.h * 0.72, 16, 36)) + 'mm;align-self:stretch;border:1px solid #ddd6fe;border-radius:5px;background:#faf5ff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;flex-shrink:0;">' + imgBoxInner + '</div>'
+          : '';
         return '' +
-        '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid #dc2626;">' +
-          '<div style="background:#dc2626;border-bottom:' + Math.max(2, Math.round(3 * sc)) + 'px solid #facc15;padding:' + Math.max(5, Math.round(4.5 * sc)) + 'px ' + Math.round(7 * sc) + 'px ' + Math.max(4, Math.round(4 * sc)) + 'px;display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-            '<div style="min-width:0;flex:1;">' +
-              '<div style="font-size:' + Math.round(8 * sc) + 'px;font-weight:700;color:#fde047;line-height:1.25;letter-spacing:0.4px;">PROMOTION</div>' +
-              '<div data-fit style="font-size:' + Math.round(16 * sc) + 'px;font-weight:800;color:#ffffff;line-height:1.25;white-space:nowrap;overflow:hidden;">' + escapeHtml(badgeRaw || 'ราคาโปรโมชั่น') + '</div>' +
+        '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid ' + th.border + ';background:' + th.bg + ';">' +
+          (L.h >= 34 ? headerHtml : '') +
+          '<div data-tag-body style="padding:' + stripPadV + 'mm ' + stripPadH + 'mm;flex:1;display:flex;align-items:center;gap:' + Math.max(4, Math.round(6 * sc)) + 'px;min-height:0;">' +
+            stripImgHtml +
+            '<div style="flex:1.25;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;">' +
+              (L.h < 34 ? '<div data-sub style="display:inline-block;align-self:flex-start;background:' + th.headBg + ';color:' + th.headText + ';font-size:8px;font-weight:800;padding:1px 6px;border-radius:4px;">' + escapeHtml(badgeRaw || th.defaultBadge) + '</div>' : '') +
+              '<div data-clamp style="font-size:' + Math.max(9.5, Math.round(12 * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
+              (isSerialTheme && activeSerial ? '<div data-fit style="font-family:monospace,Sarabun,sans-serif;font-size:' + Math.max(8, Math.round(10.5 * sc)) + 'px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;">S/N: ' + escapeHtml(activeSerial) + '</div>' : '') +
+              (isRecTheme && detailsHtml && L.h >= 40 ? '<div data-details style="font-size:' + Math.max(7.5, Math.round(8.5 * sc)) + 'px;color:#475569;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + detailsHtml + '</div>' : '') +
+              ((!stripBarcodeVal && item.sku) || todayStr ? '<div data-sub style="font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (item.sku && !stripBarcodeVal ? '#' + escapeHtml(item.sku) + ' ' : '') + todayStr + '</div>' : '') +
             '</div>' +
-            (s.showLogo
-              ? '<div style="background:#ffffff;border-radius:4px;padding:2px 5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="' + logoSrc + '" alt="" style="height:' + Math.round(logoH * 0.85) + 'px;width:auto;max-width:' + Math.round(45 * sc) + 'px;object-fit:contain;display:block;" /></div>'
-              : '<span style="font-size:' + Math.round(9 * sc) + 'px;color:#fff;font-weight:700;flex-shrink:0;">' + shopHtml + '</span>') +
-          '</div>' +
-          '<div style="padding:' + padR + 'mm ' + Math.round(4 * sc) + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;">' +
-            (showBarcodeNow ? '<div style="margin-bottom:2px;">' + generateBarcodeSvg(item.sku, barcodeH, '65%') + '</div>' : '') +
-            '<div data-clamp style="text-align:center;font-size:' + Math.round(12 * sc) + 'px;font-weight:700;color:#0f172a;line-height:1.3;' + clamp2 + 'margin:2px 0;">' + nameHtml + '</div>' +
-            '<div style="margin:2px 0;">' + priceHtml(Math.round(32 * sc), 'text-align:center;font-weight:800;color:#dc2626;letter-spacing:-0.5px;') + '</div>' +
-            '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:4px;font-size:' + Math.round(8.5 * sc) + 'px;color:#334155;line-height:1.3;">' +
-              '<div>' + (hasOld ? '<div>ราคาปกติ <span style="text-decoration:line-through;">' + formatPriceDisplay(item.oldPrice) + '</span></div><div style="font-weight:700;color:#dc2626;">ประหยัดทันที ' + formatPriceDisplay(savings) + pctTxt + '</div>' : '') + '</div>' +
-              '<div style="display:flex;align-items:flex-end;gap:' + Math.round(5 * sc) + 'px;">' +
-                '<div style="text-align:right;color:#64748b;font-size:' + Math.round(7.5 * sc) + 'px;">' +
-                  (item.sku && !showBarcodeNow ? '<div style="white-space:nowrap;">#' + escapeHtml(item.sku) + '</div>' : '') +
-                  (todayStr ? '<div style="white-space:nowrap;">' + todayStr + '</div>' : '') +
-                '</div>' + qrHtml +
-              '</div>' +
+            '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;">' +
+              priceHtml(Math.max(16, Math.round(28 * sc)), 'text-align:right;font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.5px;') +
+              oldPriceBlock +
             '</div>' +
+            codeColHtml +
           '</div>' +
-          '<div style="background:#dc2626;color:#ffffff;padding:' + Math.round(3 * sc) + 'px ' + Math.round(6 * sc) + 'px;display:flex;justify-content:space-between;align-items:center;gap:4px;">' +
-            '<span style="font-size:' + Math.round(10 * sc) + 'px;font-weight:800;line-height:1.3;">' + (sloganText || shopHtml) + '</span>' +
-            '<span style="font-size:' + Math.round(8 * sc) + 'px;font-weight:700;color:#fde047;white-space:nowrap;">HOT DEAL</span>' +
-          '</div>' +
+          (L.h >= 38 ? footerHtml : '') +
         '</div>';
       }
 
-      /* 2. ป้ายเหลือง "สินค้าเคลียร์สต็อก" */
-      if (s.theme === 'clearance_yellow') {
-        var padY = isTiny ? 1.5 : Math.round(3 * sc);
+      /* --- Layout B: Standard / Tall / Compact / Micro / Poster --- */
+      var bodyPadV = L.isMicro ? 1.2 : clamp(Math.round(L.h * 0.04 * 10) / 10, 1.5, 4.5);
+      var bodyPadH = L.isMicro ? 1.8 : clamp(Math.round(L.w * 0.04 * 10) / 10, 2, 5.5);
+      var bodyGap = L.isMicro ? 1 : Math.max(2, Math.round(3 * sc));
+
+      /* 4. ป้ายม่วง "สินค้าแนะนำ" */
+      if (isRecTheme) {
+        var imgColHtml = L.showImg
+          ? (L.imgMode === 'top'
+              ? '<div style="height:' + Math.round(clamp(L.h * 0.24, 14, 30)) + 'mm;width:100%;border:1px solid #ddd6fe;border-radius:5px;background:#faf5ff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;flex-shrink:0;">' + imgBoxInner + '</div>'
+              : '<div style="width:35%;min-width:0;border:1px solid #ddd6fe;border-radius:6px;background:#faf5ff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px;">' + imgBoxInner + '</div>')
+          : '';
+        var mainFlexDir = (L.imgMode === 'top') ? 'column' : 'row';
+        var showDetailsNow = detailsHtml && (!L.isMicro || !L.showImg);
         return '' +
-        '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid #eab308;background:#fefce8;">' +
-          '<div style="background:#facc15;border-bottom:' + Math.max(2, Math.round(3 * sc)) + 'px solid #111827;padding:' + Math.max(5, Math.round(4.5 * sc)) + 'px ' + Math.round(7 * sc) + 'px ' + Math.max(4, Math.round(4 * sc)) + 'px;display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-            '<div style="min-width:0;flex:1;">' +
-              '<div style="font-size:' + Math.round(8 * sc) + 'px;font-weight:800;color:#b91c1c;line-height:1.25;letter-spacing:0.4px;">CLEARANCE SALE</div>' +
-              '<div data-fit style="font-size:' + Math.round(16 * sc) + 'px;font-weight:800;color:#111827;line-height:1.25;white-space:nowrap;overflow:hidden;">' + escapeHtml(badgeRaw || 'สินค้าเคลียร์สต็อก') + '</div>' +
-            '</div>' +
-            (s.showLogo
-              ? '<div style="background:#ffffff;border-radius:4px;padding:2px 5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="' + logoSrc + '" alt="" style="height:' + Math.round(logoH * 0.85) + 'px;width:auto;max-width:' + Math.round(45 * sc) + 'px;object-fit:contain;display:block;" /></div>'
-              : '<span style="font-size:' + Math.round(9 * sc) + 'px;color:#111827;font-weight:700;flex-shrink:0;">' + shopHtml + '</span>') +
-          '</div>' +
-          '<div style="padding:' + padY + 'mm ' + Math.round(4 * sc) + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;">' +
-            (showBarcodeNow ? '<div style="margin-bottom:2px;">' + generateBarcodeSvg(item.sku, barcodeH, '65%') + '</div>' : '') +
-            '<div data-clamp style="text-align:center;font-size:' + Math.round(12 * sc) + 'px;font-weight:700;color:#111827;line-height:1.3;' + clamp2 + 'margin:2px 0;">' + nameHtml + '</div>' +
-            '<div style="margin:2px 0;">' + priceHtml(Math.round(32 * sc), 'text-align:center;font-weight:800;color:#b91c1c;letter-spacing:-0.5px;') + '</div>' +
-            '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:4px;font-size:' + Math.round(8.5 * sc) + 'px;color:#334155;line-height:1.3;">' +
-              '<div>' + (hasOld ? '<div>ราคาเดิม <span style="text-decoration:line-through;">' + formatPriceDisplay(item.oldPrice) + '</span></div><div style="font-weight:800;color:#b91c1c;">ลดพิเศษ ' + formatPriceDisplay(savings) + pctTxt + '</div>' : '') + '</div>' +
-              '<div style="display:flex;align-items:flex-end;gap:' + Math.round(5 * sc) + 'px;">' +
-                '<div style="text-align:right;color:#475569;font-size:' + Math.round(7.5 * sc) + 'px;">' +
-                  (item.sku && !showBarcodeNow ? '<div style="white-space:nowrap;">#' + escapeHtml(item.sku) + '</div>' : '') +
-                  (todayStr ? '<div style="white-space:nowrap;">' + todayStr + '</div>' : '') +
-                '</div>' + qrHtml +
+        '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid ' + th.border + ';background:' + th.bg + ';">' +
+          headerHtml +
+          '<div data-tag-body style="padding:' + bodyPadV + 'mm ' + bodyPadH + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;gap:' + bodyGap + 'px;">' +
+            '<div style="display:flex;flex-direction:' + mainFlexDir + ';gap:' + Math.max(3, Math.round(5 * sc)) + 'px;flex:1;min-height:0;align-items:stretch;">' +
+              imgColHtml +
+              '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:2px;">' +
+                '<div style="min-height:0;">' +
+                  '<div data-clamp style="font-size:' + Math.max(8.5, Math.round(11.5 * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
+                  (showDetailsNow
+                    ? '<div data-details style="font-size:' + Math.max(7, Math.round(8.8 * sc)) + 'px;color:#475569;line-height:1.3;margin-top:' + Math.max(1, Math.round(2.5 * sc)) + 'px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">' + detailsHtml + '</div>'
+                    : '') +
+                '</div>' +
+                '<div style="margin-top:1px;">' +
+                  priceHtml(Math.max(15, Math.round(24 * sc)), 'font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.4px;') +
+                  oldPriceBlock +
+                '</div>' +
               '</div>' +
             '</div>' +
+            ((showSkuBarcode || qrHtml || item.sku || todayStr) && !L.isMicro
+              ? '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:5px;border-top:1px dashed #ddd6fe;padding-top:' + Math.max(2, Math.round(3 * sc)) + 'px;">' +
+                  '<div data-barcode style="flex:1;min-width:0;">' +
+                    (showSkuBarcode ? generateBarcodeSvg(item.sku, Math.max(9, L.barcodeH - 2), L.barcodeW) : (item.sku ? '<div data-sub style="font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#' + escapeHtml(item.sku) + '</div>' : '')) +
+                  '</div>' +
+                  '<div style="display:flex;align-items:flex-end;gap:' + Math.round(4 * sc) + 'px;flex-shrink:0;">' +
+                    (todayStr ? '<span data-sub style="font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;color:#64748b;white-space:nowrap;">' + todayStr + '</span>' : '') +
+                    qrHtml +
+                  '</div>' +
+                '</div>'
+              : (item.sku && L.isMicro ? '<div data-sub style="font-size:7px;color:#64748b;text-align:right;">#' + escapeHtml(item.sku) + '</div>' : '')) +
           '</div>' +
-          '<div style="background:#111827;color:#facc15;padding:' + Math.round(3 * sc) + 'px ' + Math.round(6 * sc) + 'px;display:flex;justify-content:space-between;align-items:center;gap:4px;">' +
-            '<span style="font-size:' + Math.round(10 * sc) + 'px;font-weight:800;line-height:1.3;">' + (sloganText || shopHtml) + '</span>' +
-            '<span style="font-size:' + Math.round(8 * sc) + 'px;font-weight:700;color:#ffffff;white-space:nowrap;">จำนวนจำกัด</span>' +
-          '</div>' +
+          footerHtml +
         '</div>';
       }
 
-      /* 3. สีขาว/ดำ "ซีเรียลนัมเบอร์" */
-      if (s.theme === 'serial_bw') {
-        var padBW = isTiny ? 1.5 : Math.round(3 * sc);
-        var activeSerial = String(item._tagSerial !== undefined ? item._tagSerial : (item.serial || '')).trim();
-        var showSerialBarcode = codeType === 'barcode' && activeSerial && !isTiny && isCode128Ok(activeSerial);
+      /* 3. ป้ายขาว/ดำ "ซีเรียลนัมเบอร์" */
+      if (isSerialTheme) {
         return '' +
-        '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid #000000;background:#ffffff;">' +
-          '<div style="background:#000000;color:#ffffff;padding:' + Math.max(5, Math.round(4.5 * sc)) + 'px ' + Math.round(7 * sc) + 'px ' + Math.max(4, Math.round(4 * sc)) + 'px;display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-            '<div style="min-width:0;flex:1;">' +
-              '<div style="font-size:' + Math.round(7.5 * sc) + 'px;font-weight:700;color:#cbd5e1;line-height:1.25;letter-spacing:0.6px;">SERIAL NUMBER TAG</div>' +
-              '<div data-fit style="font-size:' + Math.round(14.5 * sc) + 'px;font-weight:800;color:#ffffff;line-height:1.25;white-space:nowrap;overflow:hidden;">' + escapeHtml(badgeRaw || 'ซีเรียลนัมเบอร์') + '</div>' +
-            '</div>' +
-            (s.showLogo
-              ? '<div style="background:#ffffff;border-radius:3px;padding:2px 4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="' + logoSrc + '" alt="" style="height:' + Math.round(logoH * 0.8) + 'px;width:auto;max-width:' + Math.round(42 * sc) + 'px;object-fit:contain;display:block;filter:grayscale(100%);" /></div>'
-              : '<span style="font-size:' + Math.round(8.5 * sc) + 'px;color:#fff;font-weight:700;flex-shrink:0;">' + shopHtml + '</span>') +
-          '</div>' +
-          '<div style="padding:' + padBW + 'mm ' + Math.round(4 * sc) + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;">' +
-            '<div data-clamp style="font-size:' + Math.round(12 * sc) + 'px;font-weight:700;color:#000000;line-height:1.3;' + clamp2 + '">' + nameHtml + '</div>' +
-            '<div style="border:1.5px solid #000000;border-radius:4px;padding:' + Math.round(3 * sc) + 'px ' + Math.round(6 * sc) + 'px;background:#f8fafc;margin:2px 0;">' +
-              '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:' + Math.round(7.5 * sc) + 'px;font-weight:700;color:#334155;letter-spacing:0.4px;">' +
-                '<span>SERIAL NUMBER (S/N)</span>' +
-                (item.sku ? '<span style="font-family:monospace,Sarabun,sans-serif;color:#475569;">SKU: ' + escapeHtml(item.sku) + '</span>' : '') +
-              '</div>' +
-              '<div data-fit style="font-family:monospace,Sarabun,sans-serif;font-size:' + Math.round(13 * sc) + 'px;font-weight:800;color:#000000;white-space:nowrap;overflow:hidden;">' + escapeHtml(activeSerial || 'ยังไม่ระบุ S/N') + '</div>' +
-              (showSerialBarcode ? '<div style="margin-top:3px;">' + generateBarcodeSvg(activeSerial, Math.max(10, barcodeH - 2), '85%', true) + '</div>' : '') +
-            '</div>' +
-            '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:6px;">' +
+        '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid ' + th.border + ';background:' + th.bg + ';">' +
+          headerHtml +
+          '<div data-tag-body style="padding:' + bodyPadV + 'mm ' + bodyPadH + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;gap:' + bodyGap + 'px;">' +
+            '<div data-clamp style="font-size:' + Math.max(8.5, Math.round(12 * sc)) + 'px;font-weight:800;color:#000000;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
+            snBoxHtml +
+            '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:5px;">' +
               '<div style="flex:1;min-width:0;">' +
-                priceHtml(Math.round(25 * sc), 'font-weight:800;color:#000000;') +
-                (hasOld ? '<div style="font-size:' + Math.round(8.5 * sc) + 'px;color:#475569;">ปกติ <span style="text-decoration:line-through;">' + formatPriceDisplay(item.oldPrice) + '</span>' + pctTxt + '</div>' : '') +
+                priceHtml(Math.max(15, Math.round(25 * sc)), 'font-weight:900;color:#000000;letter-spacing:-0.4px;') +
+                oldPriceBlock +
               '</div>' + qrHtml +
             '</div>' +
           '</div>' +
-          '<div style="border-top:1.5px solid #000000;padding:' + Math.round(2.5 * sc) + 'px ' + Math.round(6 * sc) + 'px;display:flex;justify-content:space-between;align-items:center;font-size:' + Math.round(8 * sc) + 'px;color:#000000;">' +
-            '<span style="font-weight:700;">' + (sloganText || shopHtml) + '</span><span>' + todayStr + '</span>' +
-          '</div>' +
+          footerHtml +
         '</div>';
       }
 
-      /* 4. ป้ายม่วง "สินค้าแนะนำ" (เน้นรูปสินค้าและรายละเอียด) */
-      var padP = isTiny ? 1.5 : Math.round(3 * sc);
-      var imgBoxHtml = prodImgSrc
-        ? '<img src="' + prodImgSrc + '" alt="" style="width:100%;height:100%;object-fit:contain;display:block;" />'
-        : '<div style="font-size:' + Math.round(8 * sc) + 'px;color:#7c3aed;text-align:center;line-height:1.2;padding:4px;">รูปสินค้า</div>';
-      var showImgCol = !isTiny;
+      /* 1 & 2. ป้ายแดงโปรโมชั่น / ป้ายเหลืองเคลียร์สต็อก */
+      var priceBgBox = (s.theme === 'promo_red')
+        ? 'background:#fff5f5;border:1px solid #fecaca;border-radius:6px;padding:' + (L.isMicro ? '1px 3px' : Math.max(2, Math.round(2.5 * sc)) + 'px ' + Math.max(4, Math.round(5 * sc)) + 'px') + ';'
+        : 'background:#fef9c3;border:1px solid #fde047;border-radius:6px;padding:' + (L.isMicro ? '1px 3px' : Math.max(2, Math.round(2.5 * sc)) + 'px ' + Math.max(4, Math.round(5 * sc)) + 'px') + ';';
+
       return '' +
-      '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid #6d28d9;background:#ffffff;">' +
-        '<div style="background:linear-gradient(90deg,#5b21b6,#7c3aed);color:#ffffff;padding:' + Math.max(5, Math.round(4.5 * sc)) + 'px ' + Math.round(7 * sc) + 'px ' + Math.max(4, Math.round(4 * sc)) + 'px;display:flex;justify-content:space-between;align-items:center;gap:6px;">' +
-          '<div style="min-width:0;flex:1;">' +
-            '<div style="font-size:' + Math.round(8 * sc) + 'px;font-weight:700;color:#e9d5ff;line-height:1.25;letter-spacing:0.4px;">RECOMMENDED</div>' +
-            '<div data-fit style="font-size:' + Math.round(15.5 * sc) + 'px;font-weight:800;color:#ffffff;line-height:1.25;white-space:nowrap;overflow:hidden;">' + escapeHtml(badgeRaw || 'สินค้าแนะนำ') + '</div>' +
+      '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid ' + th.border + ';background:' + th.bg + ';">' +
+        headerHtml +
+        '<div data-tag-body style="padding:' + bodyPadV + 'mm ' + bodyPadH + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;gap:' + bodyGap + 'px;">' +
+          (showSkuBarcode ? '<div data-barcode style="margin-bottom:1px;">' + generateBarcodeSvg(item.sku, L.barcodeH, L.barcodeW) + '</div>' : '') +
+          '<div data-clamp style="text-align:center;font-size:' + Math.max(8.5, Math.round(12 * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
+          '<div style="' + priceBgBox + '">' +
+            priceHtml(Math.max(16, Math.round(31 * sc)), 'text-align:center;font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.6px;') +
           '</div>' +
-          (s.showLogo
-            ? '<div style="background:#ffffff;border-radius:4px;padding:2px 5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="' + logoSrc + '" alt="" style="height:' + Math.round(logoH * 0.85) + 'px;width:auto;max-width:' + Math.round(44 * sc) + 'px;object-fit:contain;display:block;" /></div>'
-            : '<span style="font-size:' + Math.round(9 * sc) + 'px;color:#fff;font-weight:700;flex-shrink:0;">' + shopHtml + '</span>') +
+          (hasOld || qrHtml || (item.sku && !showSkuBarcode) || todayStr
+            ? '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:4px;">' +
+                '<div style="min-width:0;flex:1;">' + oldPriceBlock + '</div>' +
+                '<div style="display:flex;align-items:flex-end;gap:' + Math.round(4 * sc) + 'px;flex-shrink:0;">' +
+                  '<div data-sub style="text-align:right;color:#64748b;font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;line-height:1.25;">' +
+                    (item.sku && !showSkuBarcode ? '<div style="white-space:nowrap;">#' + escapeHtml(item.sku) + '</div>' : '') +
+                    (todayStr ? '<div style="white-space:nowrap;">' + todayStr + '</div>' : '') +
+                  '</div>' + qrHtml +
+                '</div>' +
+              '</div>'
+            : '') +
         '</div>' +
-        '<div style="padding:' + padP + 'mm ' + Math.round(3.5 * sc) + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;gap:' + Math.round(3 * sc) + 'px;">' +
-          '<div style="display:flex;gap:' + Math.round(6 * sc) + 'px;flex:1;min-height:0;align-items:stretch;">' +
-            (showImgCol
-              ? '<div style="width:36%;min-width:0;border:1px solid #ddd6fe;border-radius:6px;background:#faf5ff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px;">' + imgBoxHtml + '</div>'
-              : '') +
-            '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;">' +
-              '<div>' +
-                '<div data-clamp style="font-size:' + Math.round(11.5 * sc) + 'px;font-weight:800;color:#1e1b4b;line-height:1.3;' + clamp2 + '">' + nameHtml + '</div>' +
-                (detailsHtml
-                  ? '<div style="font-size:' + Math.round(8.8 * sc) + 'px;color:#475569;line-height:1.35;margin-top:' + Math.round(3 * sc) + 'px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">' + detailsHtml + '</div>'
-                  : '') +
-              '</div>' +
-              '<div style="margin-top:2px;">' +
-                priceHtml(Math.round(24 * sc), 'font-weight:800;color:#6d28d9;') +
-                (hasOld ? '<div style="font-size:' + Math.round(8.5 * sc) + 'px;color:#64748b;">ปกติ <span style="text-decoration:line-through;">' + formatPriceDisplay(item.oldPrice) + '</span> <b style="color:#6d28d9;">' + pctTxt + '</b></div>' : '') +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:6px;border-top:1px dashed #ddd6fe;padding-top:' + Math.max(4, Math.round(3.5 * sc)) + 'px;">' +
-            '<div style="flex:1;min-width:0;">' +
-              (showBarcodeNow ? generateBarcodeSvg(item.sku, Math.max(10, barcodeH - 3), '70%') : (item.sku ? '<div style="font-size:' + Math.round(7.5 * sc) + 'px;color:#64748b;">#' + escapeHtml(item.sku) + '</div>' : '')) +
-            '</div>' +
-            '<div style="display:flex;align-items:flex-end;gap:' + Math.round(4 * sc) + 'px;">' +
-              (todayStr ? '<span style="font-size:' + Math.round(7.5 * sc) + 'px;color:#64748b;white-space:nowrap;">' + todayStr + '</span>' : '') +
-              qrHtml +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div style="background:#5b21b6;color:#ffffff;padding:' + Math.round(3 * sc) + 'px ' + Math.round(6 * sc) + 'px;display:flex;justify-content:space-between;align-items:center;gap:4px;">' +
-          '<span style="font-size:' + Math.round(10 * sc) + 'px;font-weight:800;line-height:1.3;">' + (sloganText || shopHtml) + '</span>' +
-          '<span style="font-size:' + Math.round(8 * sc) + 'px;font-weight:700;color:#e9d5ff;white-space:nowrap;">BEST CHOICE</span>' +
-        '</div>' +
+        footerHtml +
       '</div>';
     }
 
@@ -1097,11 +1302,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function renderPreview() {
       var s = state.settings, preset = getActivePreset();
       var perPage = preset.cols * preset.rows;
-      // Named sizes (A4/A5) map cleanly onto printer drivers; A6 is not a name Chrome knows, so it uses explicit mm
-      var pageSize = (preset.paper === 'A4' || preset.paper === 'A5') ? preset.paper + ' portrait' : preset.paperW + 'mm ' + preset.paperH + 'mm';
+      var orientLabel = preset.orientation === 'landscape' ? 'แนวนอน' : 'แนวตั้ง';
+      var paperDesc = preset.isRoll ? preset.paper : (preset.paper + ' ' + orientLabel + ' (' + preset.paperW + '×' + preset.paperH + ' มม.)');
+      // Named sizes (A4/A5) map cleanly onto printer drivers; A6/B5/Roll use explicit mm
+      var pageSize = (!preset.isRoll && (preset.paper === 'A4' || preset.paper === 'A5'))
+        ? preset.paper + ' ' + preset.orientation
+        : preset.paperW + 'mm ' + preset.paperH + 'mm';
       el.dynamicPageStyle.textContent = '@page { size: ' + pageSize + '; margin: 0; }';
-      el.tipPaper.textContent = preset.paper;
+      el.tipPaper.textContent = paperDesc;
       el.settingStartSlot.max = perPage;
+      el.settingStartSlot.disabled = perPage <= 1;
+      el.settingStartSlot.classList.toggle('bg-slate-100', perPage <= 1);
+      el.settingStartSlot.classList.toggle('text-slate-400', perPage <= 1);
+      if (el.presetMetaInfo) {
+        el.presetMetaInfo.textContent = 'ขนาดหน้า: ' + preset.paperW + '×' + preset.paperH + ' มม. • ขนาดป้าย: ' + preset.widthMm + '×' + preset.heightMm + ' มม. (' + perPage + ' ป้าย/หน้า)';
+      }
 
       var list, totalTags;
       if (renderOpts.test) {
@@ -1116,8 +1331,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       var totalPages = list.length === 0 ? 0 : Math.ceil(list.length / perPage);
       el.summaryBadge.textContent = renderOpts.test
-        ? 'หน้าทดสอบ • 1 หน้า (' + preset.paper + ')'
-        : totalTags + ' ป้าย • ' + totalPages + ' หน้า (' + preset.paper + ')';
+        ? 'หน้าทดสอบ • 1 หน้า (' + (preset.isRoll ? preset.paper : preset.paper + ' ' + orientLabel) + ')'
+        : totalTags + ' ป้าย • ' + totalPages + ' หน้า (' + (preset.isRoll ? preset.paper : preset.paper + ' ' + orientLabel) + ')';
 
       if (list.length === 0) {
         el.printArea.innerHTML =
@@ -1181,21 +1396,69 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       n.style.display = d; n.style.webkitLineClamp = c; n.style.overflow = o;
       return full > before + 1;
     }
+    function shrinkHorizontal(n) {
+      var fs = parseFloat(n.style.fontSize) || parseFloat(getComputedStyle(n).fontSize);
+      var start = fs, guard = 80;
+      while (n.scrollWidth > n.clientWidth + 0.5 && fs > 6 && guard-- > 0) {
+        fs = Math.max(6, fs - (fs > 22 ? 1 : 0.5));
+        n.style.fontSize = fs + 'px';
+      }
+      return fs < start;
+    }
     function autoFit() {
-      var shrunk = 0, clipped = 0;
+      var shrunk = 0, clipped = 0, vShrunk = 0, vOverflow = 0;
       el.printArea.querySelectorAll('[data-fit]').forEach(function (n) {
-        var fs = parseFloat(n.style.fontSize) || parseFloat(getComputedStyle(n).fontSize);
-        var start = fs, guard = 60;
-        while (n.scrollWidth > n.clientWidth + 0.5 && fs > 6 && guard-- > 0) { fs -= 1; n.style.fontSize = fs + 'px'; }
-        if (fs < start) shrunk++;
+        if (shrinkHorizontal(n)) shrunk++;
       });
       el.printArea.querySelectorAll('[data-clamp]').forEach(function (n) {
         var fs = parseFloat(n.style.fontSize) || parseFloat(getComputedStyle(n).fontSize);
-        var min = fs * 0.72, guard = 20;
+        var min = Math.max(6.5, fs * 0.72), guard = 24;
         while (nameClipped(n) && fs > min && guard-- > 0) { fs -= 0.5; n.style.fontSize = fs + 'px'; }
         if (nameClipped(n)) clipped++;
       });
-      return { shrunk: shrunk, clipped: clipped };
+      // 2D vertical overflow guard per tag
+      el.printArea.querySelectorAll('.price-tag').forEach(function (tag) {
+        if (tag.scrollHeight <= tag.clientHeight + 1) return;
+        vShrunk++;
+        var body = tag.querySelector('[data-tag-body]');
+        if (body) {
+          body.style.paddingTop = '1mm';
+          body.style.paddingBottom = '1mm';
+          body.style.gap = '1px';
+        }
+        tag.querySelectorAll('[data-sub]').forEach(function (sub) {
+          var sfs = parseFloat(sub.style.fontSize) || parseFloat(getComputedStyle(sub).fontSize);
+          if (sfs > 6.5) sub.style.fontSize = Math.max(6.5, sfs * 0.85) + 'px';
+        });
+        if (tag.scrollHeight > tag.clientHeight + 1) {
+          var det = tag.querySelector('[data-details]');
+          if (det) {
+            det.style.webkitLineClamp = '2';
+            det.style.fontSize = '7.5px';
+            if (tag.scrollHeight > tag.clientHeight + 1) det.style.display = 'none';
+          }
+        }
+        var guard = 5;
+        while (tag.scrollHeight > tag.clientHeight + 1 && guard-- > 0) {
+          var changed = false;
+          tag.querySelectorAll('[data-price]').forEach(function (p) {
+            var pfs = parseFloat(p.style.fontSize) || parseFloat(getComputedStyle(p).fontSize);
+            if (pfs > 11) { p.style.fontSize = Math.max(11, Math.round(pfs * 0.86)) + 'px'; changed = true; }
+          });
+          tag.querySelectorAll('[data-clamp]').forEach(function (c) {
+            var cfs = parseFloat(c.style.fontSize) || parseFloat(getComputedStyle(c).fontSize);
+            if (cfs > 7) { c.style.fontSize = Math.max(7, cfs * 0.88) + 'px'; changed = true; }
+          });
+          tag.querySelectorAll('[data-barcode] svg').forEach(function (b) {
+            var bh = parseFloat(b.style.height);
+            if (bh > 8) { b.style.height = Math.max(8, Math.round(bh * 0.8)) + 'px'; changed = true; }
+          });
+          if (!changed) break;
+        }
+        tag.querySelectorAll('[data-fit]').forEach(function (n) { shrinkHorizontal(n); });
+        if (tag.scrollHeight > tag.clientHeight + 2) vOverflow++;
+      });
+      return { shrunk: shrunk, clipped: clipped, vShrunk: vShrunk, vOverflow: vOverflow };
     }
 
     /* ============ Pre-print check ============ */
@@ -1218,45 +1481,50 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var badSku = sel.filter(function (p) { return p.sku && !isCode128Ok(p.sku); }).length;
       var noSerial = s.theme === 'serial_bw' ? sel.filter(function (p) { return resolveItemSerials(p).every(function (sn) { return !sn; }); }).length : 0;
       var badSerial = s.theme === 'serial_bw' ? sel.filter(function (p) { return resolveItemSerials(p).some(function (sn) { return sn && !isCode128Ok(sn); }); }).length : 0;
-      var isTiny = preset.heightMm <= 45;
+      var L = classifyTagShape(preset);
       var dense = 0, codeType = s.codeType || 'barcode';
-      if (codeType === 'barcode' && !isTiny) {
+      if (codeType === 'barcode' && L.canBarcode) {
         sel.forEach(function (p) {
           if (p.sku && isCode128Ok(p.sku)) {
             var mod = barcodeModules(p.sku);
-            var widthMm = preset.widthMm * 0.65;
+            var widthMm = L.isStrip ? clamp(preset.widthMm * 0.24, 28, 46) : (preset.widthMm * (L.isTall && L.w < 70 ? 0.90 : 0.68));
             if (widthMm / mod < 0.25) dense++;
           }
         });
       }
-      var qrMm = clamp(preset.heightMm * 0.23, 15, 26), qrEmpty = 0, qrFail = 0, qrSmall = 0;
-      if (codeType === 'qr' && !isTiny) {
+      var qrEmpty = 0, qrFail = 0, qrSmall = 0;
+      if (codeType === 'qr' && L.canQr) {
         sel.forEach(function (p) {
           var txt = qrPayload(p);
           if (!txt) { qrEmpty++; return; }
           var m = qrMatrix(txt);
           if (!m) { qrFail++; return; }
-          if (qrMm / (m.length + 8) < 0.33) qrSmall++;
+          if (L.qrMm / (m.length + 8) < 0.33) qrSmall++;
         });
       }
       if (zero) out.push(pf('warn', zero + ' รายการมีราคาขายเป็น 0 บาท — ตรวจสอบก่อนพิมพ์'));
       if (badOld) out.push(pf('info', badOld + ' รายการมีราคาปกติไม่สูงกว่าราคาขาย จึงไม่แสดงราคาปกติ/ส่วนลดบนป้าย'));
-      if (codeType !== 'none' && isTiny) out.push(pf('info', 'ป้ายขนาดเล็กไม่แสดง' + (codeType === 'qr' ? ' QR code' : 'บาร์โค้ด') + ' (พื้นที่ไม่พอ) จะแสดงเป็นตัวเลขรหัสสินค้าแทน'));
+      if (codeType === 'barcode' && !L.canBarcode) out.push(pf('info', 'ขนาดป้ายนี้ (' + preset.widthMm + '×' + preset.heightMm + ' มม.) แคบ/เตี้ยเกินกว่าจะพิมพ์บาร์โค้ดให้สแกนได้ชัดเจน จึงแสดงเป็นตัวเลขรหัสสินค้าแทน'));
+      if (codeType === 'qr' && !L.canQr) out.push(pf('info', 'ขนาดป้ายนี้ (' + preset.widthMm + '×' + preset.heightMm + ' มม.) เล็กเกินกว่าจะพิมพ์ QR code ให้สแกนได้ชัดเจน จึงแสดงเป็นรหัสข้อความแทน'));
       if (s.theme === 'serial_bw' && noSerial) out.push(pf('warn', noSerial + ' รายการยังไม่ระบุ Serial Number (S/N) ในแบบซีเรียลนัมเบอร์'));
-      if (s.theme === 'serial_bw' && codeType === 'barcode' && !isTiny && badSerial) out.push(pf('warn', badSerial + ' รายการมีเลข S/N ที่บาร์โค้ดไม่รองรับ (รองรับเฉพาะตัวอักษรอังกฤษ ตัวเลข และสัญลักษณ์) จึงแสดงเป็นข้อความแทน'));
-      if (s.theme !== 'serial_bw' && codeType === 'barcode' && !isTiny && badSku) out.push(pf('warn', badSku + ' รายการมีรหัสสินค้าที่บาร์โค้ดไม่รองรับ (รองรับเฉพาะตัวอักษรอังกฤษ ตัวเลข และสัญลักษณ์) จึงแสดงเป็นข้อความแทน'));
-      if (s.theme !== 'serial_bw' && codeType === 'barcode' && !isTiny && noSku) out.push(pf('info', noSku + ' รายการไม่มีรหัสสินค้า จึงไม่มีบาร์โค้ด'));
+      if (s.theme === 'serial_bw' && codeType === 'barcode' && L.canBarcode && badSerial) out.push(pf('warn', badSerial + ' รายการมีเลข S/N ที่บาร์โค้ดไม่รองรับ (รองรับเฉพาะตัวอักษรอังกฤษ ตัวเลข และสัญลักษณ์) จึงแสดงเป็นข้อความแทน'));
+      if (s.theme !== 'serial_bw' && codeType === 'barcode' && L.canBarcode && badSku) out.push(pf('warn', badSku + ' รายการมีรหัสสินค้าที่บาร์โค้ดไม่รองรับ (รองรับเฉพาะตัวอักษรอังกฤษ ตัวเลข และสัญลักษณ์) จึงแสดงเป็นข้อความแทน'));
+      if (s.theme !== 'serial_bw' && codeType === 'barcode' && L.canBarcode && noSku) out.push(pf('info', noSku + ' รายการไม่มีรหัสสินค้า จึงไม่มีบาร์โค้ด'));
       if (dense) out.push(pf('warn', dense + ' รายการมีรหัสยาวเกินไปสำหรับขนาดป้ายนี้ บาร์โค้ดอาจสแกนยาก — ลองใช้ป้ายใหญ่ขึ้นหรือย่อรหัส'));
       if (qrEmpty) out.push(pf('info', qrEmpty + ' รายการไม่มีข้อมูลสำหรับ QR code (เช่น ไม่มีรหัสสินค้า) จึงไม่แสดง QR'));
       if (qrFail) out.push(pf('warn', qrFail + ' รายการมีข้อมูลยาวเกินกว่าที่ QR code จุได้ — ย่อชื่อสินค้าหรือลิงก์'));
       if (qrSmall) out.push(pf('warn', qrSmall + ' รายการมี QR ที่หนาแน่นเกินไปสำหรับขนาดป้ายนี้ อาจสแกนยาก — ใช้ป้ายใหญ่ขึ้นหรือเก็บข้อมูลให้สั้นลง'));
       if (fit && fit.clipped) out.push(pf('warn', fit.clipped + ' ป้ายมีชื่อสินค้ายาวมาก แม้ย่อขนาดแล้วก็ถูกตัดเหลือ 2 บรรทัด — ควรย่อชื่อสินค้า'));
+      if (fit && fit.vOverflow) out.push(pf('warn', fit.vOverflow + ' ป้ายมีเนื้อหาสูงเกินกรอบแม้ปรับย่อแล้ว — ลองปิดข้อมูลเสริมหรือเลือกขนาดป้ายใหญ่ขึ้น'));
+      if (fit && fit.vShrunk && !fit.vOverflow) out.push(pf('info', fit.vShrunk + ' ป้ายถูกปรับลดระยะขอบ/รายละเอียดแนวตั้งอัตโนมัติให้พอดีกรอบ'));
       if (fit && fit.shrunk) out.push(pf('info', fit.shrunk + ' ข้อความ (ราคา/หัวป้าย) ถูกย่อขนาดอัตโนมัติให้พอดีกับป้าย'));
       if (totalTags > 300) out.push(pf('warn', 'จะพิมพ์ ' + totalTags + ' ป้าย (' + totalPages + ' หน้า) — ตรวจจำนวนป้ายอีกครั้งเพื่อไม่ให้เปลืองกระดาษ'));
       if ((parseInt(s.startSlot, 10) || 1) > 1) out.push(pf('info', 'ข้าม ' + (clamp(parseInt(s.startSlot, 10) || 1, 1, preset.cols * preset.rows) - 1) + ' ช่องแรกของหน้าแรก (ช่องว่างลายทแยงจะไม่พิมพ์ออกมา)'));
       if (toNum(s.offsetX, 0) !== 0 || toNum(s.offsetY, 0) !== 0) out.push(pf('info', 'ชดเชยตำแหน่งการพิมพ์: ซ้าย–ขวา ' + toNum(s.offsetX, 0) + ' มม., บน–ล่าง ' + toNum(s.offsetY, 0) + ' มม.'));
       var hasWarn = /amber-50/.test(out.join(''));
-      out.unshift(pf(hasWarn ? 'info' : 'ok', (hasWarn ? 'ตรวจพบข้อควรตรวจสอบ • ' : 'พร้อมพิมพ์ • ') + 'กระดาษ ' + preset.paper + ' แนวตั้ง, มาตราส่วน 100%, ระยะขอบ ไม่มี, เปิด Background graphics'));
+      var orientTxt = preset.orientation === 'landscape' ? 'แนวนอน' : 'แนวตั้ง';
+      var pageReadyTxt = preset.isRoll ? preset.paper : ('กระดาษ ' + preset.paper + ' ' + orientTxt);
+      out.unshift(pf(hasWarn ? 'info' : 'ok', (hasWarn ? 'ตรวจพบข้อควรตรวจสอบ • ' : 'พร้อมพิมพ์ • ') + pageReadyTxt + ', มาตราส่วน 100%, ระยะขอบ ไม่มี, เปิด Background graphics'));
       el.preflight.innerHTML = out.join('');
     }
 
@@ -1328,16 +1596,52 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       el.qrOptions.classList.toggle('hidden', s.codeType !== 'qr');
       el.qrUrlBox.classList.toggle('hidden', s.qrMode !== 'url');
     }
+    function updateSizeModeUi() {
+      var s = state.settings;
+      var isRoll = s.paperMode === 'roll';
+      var isCustom = isRoll ? s.rollSize === 'roll_custom' : s.size === 'custom';
+      if (el.sheetSizeWrap) el.sheetSizeWrap.classList.toggle('hidden', isRoll);
+      if (el.rollSizeWrap) el.rollSizeWrap.classList.toggle('hidden', !isRoll);
+      if (el.customSizeBox) el.customSizeBox.classList.toggle('hidden', !isCustom);
+      if (el.sheetPaperWrap) el.sheetPaperWrap.classList.toggle('hidden', isRoll);
+      if (el.settingCustomW && el.settingCustomH && el.customSizeHint) {
+        if (isRoll) {
+          el.settingCustomW.min = 25; el.settingCustomW.max = 220;
+          el.settingCustomH.min = 20; el.settingCustomH.max = 300;
+          el.customSizeHint.textContent = 'โหมดป้ายเดี่ยว/ม้วน (กว้าง 25–220 มม. × สูง 20–300 มม. • 1 ป้ายต่อหน้า)';
+        } else {
+          var sp = PAPER_SIZES[s.sheetPaper] || PAPER_SIZES.A4;
+          var orient = s.orientation === 'landscape' ? 'landscape' : 'portrait';
+          var maxW = (orient === 'landscape' ? sp.h : sp.w) - sp.pad * 2;
+          var maxH = (orient === 'landscape' ? sp.w : sp.h) - sp.pad * 2;
+          el.settingCustomW.min = 25; el.settingCustomW.max = maxW;
+          el.settingCustomH.min = 20; el.settingCustomH.max = maxH;
+          el.customSizeHint.textContent = 'จัดวางลงแผ่น ' + (PAPER_SIZES[s.sheetPaper] ? s.sheetPaper : 'A4') + ' อัตโนมัติ (สูงสุด ' + maxW + '×' + maxH + ' มม.)';
+        }
+      }
+      if (el.settingOrientation) {
+        var opts = el.settingOrientation.options;
+        if (opts && opts.length >= 2) {
+          opts[0].text = isRoll ? 'ตามขนาดมาตรฐาน' : 'แนวตั้ง (Portrait)';
+          opts[1].text = isRoll ? 'หมุนสลับกว้าง × สูง 90°' : 'แนวนอน (Landscape)';
+        }
+      }
+    }
     function syncSettingsUI() {
       var s = state.settings;
       el.settingShopName.value = s.shopName; el.settingSlogan.value = s.slogan;
+      if (el.settingPaperMode) el.settingPaperMode.value = s.paperMode === 'roll' ? 'roll' : 'sheet';
+      if (el.settingOrientation) el.settingOrientation.value = s.orientation === 'landscape' ? 'landscape' : 'portrait';
+      if (el.settingRollSize) el.settingRollSize.value = ROLL_PRESETS[s.rollSize] || s.rollSize === 'roll_custom' ? s.rollSize : 'roll_50x30';
+      if (el.settingSheetPaper) el.settingSheetPaper.value = PAPER_SIZES[s.sheetPaper] ? s.sheetPaper : 'A4';
       el.settingSize.value = s.size; el.settingCustomW.value = s.customW || 90; el.settingCustomH.value = s.customH || 60;
-      el.customSizeBox.classList.toggle('hidden', s.size !== 'custom');
-      el.settingTheme.value = s.theme; el.settingCurrency.value = s.currency; el.settingAccent.value = s.accent;
+      updateSizeModeUi();
+      el.settingTheme.value = s.theme; el.settingCurrency.value = s.currency;
       el.toggleLogo.checked = !!s.showLogo; el.toggleSlogan.checked = !!s.showSlogan; el.settingCodeType.value = s.codeType || 'barcode'; el.settingQrMode.value = s.qrMode || 'info'; el.settingQrUrl.value = s.qrUrl || ''; updateQrUi();
       el.toggleDiscount.checked = !!s.showDiscount; el.toggleCutLines.checked = !!s.showCutLines; el.toggleDate.checked = !!s.showDate;
       el.toggleDecimals.checked = !!s.showDecimals;
       el.settingStartSlot.value = s.startSlot || 1; el.settingOffsetX.value = s.offsetX || 0; el.settingOffsetY.value = s.offsetY || 0;
+      if (el.togglePrintAsImage) el.togglePrintAsImage.checked = !!s.printAsImage;
     }
     function syncLogoUI() { el.headerLogoImg.src = logoSrc; el.logoPreviewImg.src = logoSrc; }
 
@@ -2002,27 +2306,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     /* ============ Settings ============ */
     function bindSetting(node, key, isCheckbox, isNumber) {
+      if (!node) return;
       node.addEventListener(isCheckbox ? 'change' : 'input', function () {
         state.settings[key] = isCheckbox ? node.checked : (isNumber ? toNum(node.value, 0) : node.value);
-        if (key === 'size') el.customSizeBox.classList.toggle('hidden', state.settings.size !== 'custom');
+        if (key === 'size' || key === 'paperMode' || key === 'orientation' || key === 'rollSize' || key === 'sheetPaper') updateSizeModeUi();
         if (key === 'codeType' || key === 'qrMode') updateQrUi();
         renderPreviewSoon();
       });
     }
     bindSetting(el.settingShopName, 'shopName'); bindSetting(el.settingSlogan, 'slogan');
+    bindSetting(el.settingPaperMode, 'paperMode'); bindSetting(el.settingOrientation, 'orientation');
+    bindSetting(el.settingRollSize, 'rollSize'); bindSetting(el.settingSheetPaper, 'sheetPaper');
     bindSetting(el.settingSize, 'size'); bindSetting(el.settingCustomW, 'customW', false, true); bindSetting(el.settingCustomH, 'customH', false, true);
-    bindSetting(el.settingTheme, 'theme'); bindSetting(el.settingCurrency, 'currency'); bindSetting(el.settingAccent, 'accent');
+    bindSetting(el.settingTheme, 'theme'); bindSetting(el.settingCurrency, 'currency');
     bindSetting(el.toggleLogo, 'showLogo', true); bindSetting(el.toggleSlogan, 'showSlogan', true); bindSetting(el.settingCodeType, 'codeType'); bindSetting(el.settingQrMode, 'qrMode'); bindSetting(el.settingQrUrl, 'qrUrl');
     bindSetting(el.toggleDiscount, 'showDiscount', true); bindSetting(el.toggleCutLines, 'showCutLines', true);
     bindSetting(el.toggleDate, 'showDate', true); bindSetting(el.toggleDecimals, 'showDecimals', true);
     bindSetting(el.settingStartSlot, 'startSlot', false, true);
     bindSetting(el.settingOffsetX, 'offsetX', false, true); bindSetting(el.settingOffsetY, 'offsetY', false, true);
-
-    el.colorPresets.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-color]'); if (!b) return;
-      state.settings.accent = b.getAttribute('data-color'); el.settingAccent.value = state.settings.accent;
-      renderPreviewSoon();
-    });
+    if (el.togglePrintAsImage) bindSetting(el.togglePrintAsImage, 'printAsImage', true);
 
     /* ============ Logo upload ============ */
     el.logoFile.addEventListener('change', function () {
@@ -2082,11 +2384,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var oldRaw = parseFloat(String(cols[2] || '').replace(/[^\d.]/g, ''));
         var csvSerialMode = String(cols[7] || '').trim().toLowerCase() === 'list' ? 'list' : 'auto';
         var csvSerial = String(cols[8] || '').trim();
+        var csvDetails = String(cols[9] || '').trim().slice(0, 220);
         imported.push({
           id: newId(), name: name.slice(0, 140), price: price,
           oldPrice: isFinite(oldRaw) && oldRaw > price ? oldRaw : null,
           unit: String(cols[3] || '').trim() || 'ชิ้น', sku: String(cols[4] || '').trim(),
-          serialMode: csvSerialMode, serial: csvSerial,
+          serialMode: csvSerialMode, serial: csvSerial, details: csvDetails,
           qty: clamp(parseInt(cols[5], 10) || 1, 1, 200), badge: String(cols[6] || '').trim(), selected: true
         });
       });
@@ -2098,7 +2401,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.btnCloseImport.addEventListener('click', closeImportModal);
     el.btnCancelImport.addEventListener('click', closeImportModal);
     el.importModal.addEventListener('click', function (e) { if (e.target === el.importModal) closeImportModal(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeImportModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        if (el.importModal && !el.importModal.classList.contains('hidden')) closeImportModal();
+        if (el.cameraScanModal && !el.cameraScanModal.classList.contains('hidden')) stopCameraScan();
+      }
+    });
 
     el.importFile.addEventListener('change', function () {
       var f = el.importFile.files && el.importFile.files[0]; if (!f) return;
@@ -2130,13 +2438,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
     }
-    var CSV_HEAD = ['ชื่อสินค้า', 'ราคา', 'ราคาเดิม', 'หน่วย', 'รหัสสินค้า', 'จำนวนป้าย', 'หัวป้าย', 'โหมด S/N (auto/list)', 'Serial Number'];
+    var CSV_HEAD = ['ชื่อสินค้า', 'ราคา', 'ราคาเดิม', 'หน่วย', 'รหัสสินค้า', 'จำนวนป้าย', 'หัวป้าย', 'โหมด S/N (auto/list)', 'Serial Number', 'รายละเอียดสินค้า'];
     el.btnDownloadTemplate.addEventListener('click', function () {
-      downloadCsv('ตัวอย่าง-นำเข้าสินค้า.csv', [CSV_HEAD].concat(SAMPLE_PRODUCTS.map(function (p) { return [p.name, p.price, p.oldPrice, p.unit, p.sku, p.qty, p.badge, p.serialMode || 'auto', p.serial || '']; })));
+      downloadCsv('ตัวอย่าง-นำเข้าสินค้า.csv', [CSV_HEAD].concat(SAMPLE_PRODUCTS.map(function (p) { return [p.name, p.price, p.oldPrice, p.unit, p.sku, p.qty, p.badge, p.serialMode || 'auto', p.serial || '', p.details || '']; })));
     });
     el.btnExportCsv.addEventListener('click', function () {
       if (!state.products.length) { showToast('ยังไม่มีสินค้าในคิว'); return; }
-      downloadCsv('คิวป้ายราคา.csv', [CSV_HEAD].concat(state.products.map(function (p) { return [p.name, p.price, p.oldPrice || '', p.unit, p.sku, p.qty, p.badge, p.serialMode || 'auto', p.serial || '']; })));
+      downloadCsv('คิวป้ายราคา.csv', [CSV_HEAD].concat(state.products.map(function (p) { return [p.name, p.price, p.oldPrice || '', p.unit, p.sku, p.qty, p.badge, p.serialMode || 'auto', p.serial || '', p.details || '']; })));
     });
 
     /* ============ Print ============ */
@@ -2314,7 +2622,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     function triggerPrint() {
       if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
-      renderOpts.test = false; openPrintTab();
+      renderOpts.test = false;
+      if (state.settings.printAsImage) { doPrint(); return; }
+      openPrintTab();
     }
     function triggerQuickPrint() {
       if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
