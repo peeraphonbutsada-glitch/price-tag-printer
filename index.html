@@ -2558,8 +2558,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<li>ถ้าพิมพ์จากเบราว์เซอร์เพี้ยน ให้เปิด <strong>พิมพ์เป็นภาพความคมชัดสูง (Raster)</strong> หรือกด <strong>ดาวน์โหลด PDF</strong> / <strong>ส่งออก PNG</strong></li>';
       }
     }
-    function afterFonts(fn) {
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn); else fn();
+    function afterFonts(fn, timeoutMs) {
+      var done = false;
+      var run = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        fn();
+      };
+      var timer = setTimeout(run, timeoutMs || 1200);
+      if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+        document.fonts.ready.then(run, run);
+      } else {
+        run();
+      }
     }
     /* ---- Raster print: render each sheet to a 300-dpi PNG, then print the images ---- */
     function collectCss() {
@@ -2578,6 +2590,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<style><![CDATA[' + css + ']]></style>' + xml + '</div></foreignObject></svg>';
         var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); // data URL (a blob URL would taint the canvas)
         var img = new Image();
+        var settled = false;
+        var finish = function (err, val) {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (err) reject(err); else resolve(val);
+        };
+        var timer = setTimeout(function () { finish(new Error('image load timeout')); }, 8000);
         var draw = function () {
           try {
             var c = document.createElement('canvas');
@@ -2586,13 +2606,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, c.width, c.height);
             cx.drawImage(img, 0, 0, c.width, c.height);
             var data = c.toDataURL(mime || 'image/png', quality);
-            resolve(data);
-          } catch (e) { reject(e); }
+            finish(null, data);
+          } catch (e) { finish(e); }
         };
         img.onload = function () {
           if (img.decode) img.decode().then(draw, draw); else draw();
         };
-        img.onerror = function () { reject(new Error('image load failed')); };
+        img.onerror = function () { finish(new Error('image load failed')); };
         img.src = url;
       });
     }
@@ -2734,38 +2754,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     if (el.btnExportPng) el.btnExportPng.addEventListener('click', exportPng);
 
-    /* ---- Print from a static copy in a hidden iframe (Desktop) or main document (iOS/Mobile) ---- */
+    /* ---- Print directly from the main document (preserves user gesture across Desktop & Mobile) ---- */
     function removePrintFrame() { var f = document.getElementById('printFrame'); if (f) f.remove(); }
+    function invokeBrowserPrint() {
+      try {
+        window.focus();
+      } catch (e) { /* ignore */ }
+      try {
+        window.print();
+        return true;
+      } catch (e) {
+        cleanupRaster();
+        if (renderOpts.test) { renderOpts.test = false; renderPreview(); }
+        showToast('สั่งพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม "เปิดหน้าพิมพ์ในแท็บใหม่" หรือ "ดาวน์โหลด PDF" แทน', null, 5000);
+        return false;
+      }
+    }
     function printViaFrame() {
+      // Deprecated hidden 1x1 srcdoc iframe path: direct document print is more reliable across browsers.
       removePrintFrame();
-      var wasTest = !!renderOpts.test;
-      var html = buildPrintDoc(false);
-      var f = document.createElement('iframe');
-      f.id = 'printFrame'; f.setAttribute('aria-hidden', 'true');
-      f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none;';
-      var printed = false;
-      f.onload = function () {
-        var w = f.contentWindow;
-        // load fires for the empty about:blank first; only print once the real document is there
-        if (printed || !w.document.getElementById('printArea')) return;
-        printed = true;
-        var restoreTest = function () {
-          if (wasTest && renderOpts.test) { renderOpts.test = false; renderPreview(); }
-        };
-        var go = function () {
-          try {
-            w.addEventListener('afterprint', function () { restoreTest(); setTimeout(removePrintFrame, 300); });
-            w.focus(); w.print();
-          } catch (e) {
-            restoreTest();
-            showToast('สั่งพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม ดาวน์โหลด PDF แทน');
-          }
-        };
-        if (w.document.fonts && w.document.fonts.ready) w.document.fonts.ready.then(function () { setTimeout(go, 150); }); else setTimeout(go, 300);
-      };
-      document.body.appendChild(f);
-      f.srcdoc = html;
-      setTimeout(removePrintFrame, 10 * 60 * 1000);
+      return invokeBrowserPrint();
     }
     /* ---- Open a static print page in a new tab (optional desktop helper / mobile tap-to-print) ---- */
     function buildPrintDoc(banner) {
@@ -2782,36 +2790,48 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div id="printArea">' + el.printArea.innerHTML + '</div></body></html>';
     }
     function openPrintTab() {
-      var w = null;
-      try { w = window.open('', '_blank'); } catch (e) { w = null; }
-      if (!w) { showToast('เบราว์เซอร์บล็อกแท็บใหม่ จึงเปิดหน้าต่างพิมพ์โดยตรงแทน'); doPrint(); return; }
-      try { w.document.open(); w.document.write('<!DOCTYPE html><meta charset="UTF-8"><title>กำลังเตรียมหน้าพิมพ์...</title><body style="font:16px Tahoma,sans-serif;padding:24px">กำลังเตรียมหน้าพิมพ์...</body>'); w.document.close(); } catch (e) { /* ignore */ }
-      renderPreview();
-      afterFonts(function () {
-        autoFit();
-        try { w.document.open(); w.document.write(buildPrintDoc(true)); w.document.close(); w.focus(); if (renderOpts.test) { renderOpts.test = false; renderPreview(); } }
-        catch (e) { try { w.close(); } catch (e2) { /* ignore */ } showToast('เปิดหน้าพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม สั่งพิมพ์ หรือ ดาวน์โหลด PDF'); }
-      });
-    }
-    function doPrint() {
       cleanupRaster();
       renderPreview();
-      afterFonts(function () {
-        autoFit();
-        var prof = detectDeviceProfile();
-        if (state.settings.printAsImage) {
-          showToast('กำลังเตรียมภาพสำหรับพิมพ์...');
-          buildRasterPages().then(function () { hideToast(); window.print(); })
-            .catch(function () { cleanupRaster(); showToast('สร้างภาพไม่สำเร็จ จะพิมพ์แบบปกติแทน'); window.print(); });
-          return;
-        }
-        // On iOS Safari / Mobile touch browsers, hidden 1x1 iframe print often prints blank; use direct document print
-        if (prof !== 'desktop') {
-          window.print();
-          return;
-        }
-        printViaFrame();
-      });
+      autoFit();
+      var html = buildPrintDoc(true);
+      var w = null;
+      try { w = window.open('', '_blank'); } catch (e) { w = null; }
+      if (!w) {
+        showToast('เบราว์เซอร์บล็อกแท็บใหม่ จึงเปิดหน้าต่างพิมพ์โดยตรงแทน');
+        invokeBrowserPrint();
+        return;
+      }
+      try {
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        try { w.focus(); } catch (e) { /* ignore */ }
+        if (renderOpts.test) { renderOpts.test = false; renderPreview(); }
+      } catch (e) {
+        try { w.close(); } catch (e2) { /* ignore */ }
+        showToast('เปิดหน้าพิมพ์ไม่สำเร็จ จึงเปิดหน้าต่างพิมพ์โดยตรงแทน');
+        invokeBrowserPrint();
+      }
+    }
+    function doPrint() {
+      removePrintFrame();
+      cleanupRaster();
+      renderPreview();
+      autoFit();
+      if (state.settings.printAsImage) {
+        showToast('กำลังเตรียมภาพสำหรับพิมพ์...');
+        buildRasterPages().then(function () {
+          hideToast();
+          invokeBrowserPrint();
+        }).catch(function () {
+          cleanupRaster();
+          showToast('สร้างภาพไม่สำเร็จ จะพิมพ์แบบปกติแทน');
+          invokeBrowserPrint();
+        });
+        return;
+      }
+      // Call window.print() synchronously inside the click gesture so Chrome/Edge/Safari never block or drop it.
+      invokeBrowserPrint();
     }
     function triggerPrint() {
       if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
