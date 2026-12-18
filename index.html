@@ -61,11 +61,61 @@
       display: flex; align-items: center; justify-content: center; text-align: center;
       border: 1px solid #64748b; color: #475569; font-size: 11px; line-height: 1.3;
     }
-    .preview-scroll-wrap { overflow-x: hidden; padding: 16px; }
+    .preview-scroll-wrap { overflow-x: hidden; padding: 10px; }
     .tab-on { background: #fff; color: #4338ca; box-shadow: 0 1px 2px rgba(15,23,42,.08); }
     .tab-off { color: #475569; }
     .tab-off:hover { color: #0f172a; }
     details > summary { cursor: pointer; }
+
+    /* ---------- Missing utility & responsive classes ---------- */
+    .p-2\.5 { padding: .625rem; }
+    .p-3\.5 { padding: .875rem; }
+    .px-1 { padding-left: .25rem; padding-right: .25rem; }
+    .w-7 { width: 1.75rem; }
+    .h-7 { height: 1.75rem; }
+    .w-12 { width: 3rem; }
+    .h-full { height: 100%; }
+    .max-w-md { max-width: 28rem; }
+    .gap-2\.5 { gap: .625rem; }
+    .ml-auto { margin-left: auto; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .object-cover { -o-object-fit: cover; object-fit: cover; }
+    .pointer-events-none { pointer-events: none; }
+    .border-2 { border-width: 2px; }
+    .border-indigo-100 { border-color: #e0e7ff; }
+    .border-indigo-200 { border-color: #c7d2fe; }
+    .border-amber-400 { border-color: #fbbf24; }
+    .bg-indigo-50\/80 { background-color: rgba(238, 242, 255, .8); }
+    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, .6); }
+    .bg-slate-950 { background-color: #020617; }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--tw-gradient-stops)); }
+    .from-indigo-50 { --tw-gradient-from: #eef2ff; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via, rgba(238,242,255,0)), var(--tw-gradient-to, rgba(238,242,255,0)); }
+    .via-white { --tw-gradient-via: #ffffff; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to, rgba(255,255,255,0)); }
+    .to-sky-50 { --tw-gradient-to: #f0f9ff; }
+    .shadow-xs { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, .05); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, .25); }
+    .aspect-\[4\/3\] { aspect-ratio: 4 / 3; }
+    .inset-\[16\%\] { inset: 16%; }
+    .shadow-\[0_0_0_9999px_rgba\(0\,0\,0\,0\.35\)\] { box-shadow: 0 0 0 9999px rgba(0, 0, 0, .35); }
+    .bottom-4 { bottom: 1rem; }
+    .left-4 { left: 1rem; }
+    .right-4 { right: 1rem; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #6366f1; outline-offset: 1px;
+    }
+    @media (min-width: 640px) {
+      .preview-scroll-wrap { padding: 16px; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:gap-3 { gap: .75rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:flex-nowrap { flex-wrap: nowrap; }
+      .sm\:left-auto { left: auto; }
+      .sm\:bottom-5 { bottom: 1.25rem; }
+      .sm\:right-5 { right: 1.25rem; }
+      .sm\:max-w-md { max-width: 28rem; }
+    }
 
     /* ---------- Print ---------- */
     @media print {
@@ -193,7 +243,7 @@
                 <input id="inputOldPrice" type="number" inputmode="decimal" step="0.01" min="0" placeholder="2000" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
-            <div class="grid grid-cols-3 gap-3">
+            <div class="grid grid-cols-3 gap-2 sm:gap-3">
               <div>
                 <label for="inputUnit" class="block text-xs font-semibold text-slate-600 mb-1">หน่วยนับ</label>
                 <input id="inputUnit" type="text" maxlength="12" placeholder="ชิ้น / ชุด" value="ชิ้น" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -288,7 +338,7 @@
           </select>
         </div>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="settingPaperMode" class="block text-xs font-semibold text-slate-600 mb-1">รูปแบบกระดาษพิมพ์</label>
             <select id="settingPaperMode" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium">
@@ -364,7 +414,7 @@
 
         <p id="presetMetaInfo" class="text-[11px] font-medium text-indigo-700 bg-indigo-50/80 border border-indigo-100 rounded-lg px-2.5 py-1.5"></p>
 
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="settingShopName" class="block text-xs font-semibold text-slate-600 mb-1">ชื่อร้านค้า</label>
             <input id="settingShopName" type="text" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -461,23 +511,27 @@
               <input id="togglePrintAsImage" type="checkbox" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 shrink-0" />
             </label>
           </div>
-          <button id="btnTestPrint" type="button" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition cursor-pointer">
-            <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์หน้าทดสอบการจัดวาง (เฉพาะกรอบ)
-          </button>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button id="btnTestPrint" type="button" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition cursor-pointer">
+              <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์หน้าทดสอบการจัดวาง (เฉพาะกรอบ)
+            </button>
+            <button id="btnOpenPrintTab" type="button" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition cursor-pointer">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i> เปิดหน้าพิมพ์แท็บใหม่
+            </button>
+          </div>
           <p class="text-[11px] text-slate-500">แนะนำ: พิมพ์หน้าทดสอบลงกระดาษธรรมดาก่อน แล้วยกขึ้นส่องแสงทับแผ่นสติกเกอร์เพื่อเช็กว่ากรอบตรงกัน</p>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
-          <h2 class="text-base font-bold text-slate-800 mb-2">ตั้งค่าในหน้าต่างพิมพ์ของเบราว์เซอร์</h2>
-          <p class="text-xs text-slate-500 mb-3">ใช้ Chrome หรือ Edge บนคอมพิวเตอร์จะได้ผลแม่นที่สุด</p>
-          <ul class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
-            <li>ขนาดกระดาษ (Paper size): <strong id="tipPaper">A4</strong> แนวตั้ง (Portrait)</li>
+          <h2 id="printTipsTitle" class="text-base font-bold text-slate-800 mb-2">ตั้งค่าในหน้าต่างพิมพ์ของเบราว์เซอร์</h2>
+          <p id="printTipsSubtitle" class="text-xs text-slate-500 mb-3">ใช้ Chrome หรือ Edge บนคอมพิวเตอร์จะได้ผลแม่นที่สุด</p>
+          <ul id="printTipsList" class="text-sm text-slate-700 space-y-1.5 list-disc pl-5">
+            <li>ขนาดกระดาษ (Paper size): <strong id="tipPaper">A4</strong></li>
             <li>ระยะขอบ (Margins): <strong>ไม่มี / None</strong></li>
             <li>มาตราส่วน (Scale): <strong>100%</strong> (อย่าเลือก "Fit to page")</li>
             <li>ติ๊ก <strong>Background graphics</strong> เพื่อให้พื้นสีและแถบสีพิมพ์ออก</li>
             <li>ปิด "Headers and footers" (หัว-ท้ายกระดาษ)</li>
-            
-            <li>ถ้าพิมพ์จากเบราว์เซอร์ไม่ออก ให้กด <strong>ดาวน์โหลด PDF</strong> (ปุ่มสีเขียวเหนือตัวอย่าง) แล้วเปิดไฟล์ด้วย Edge / Adobe Reader เพื่อสั่งพิมพ์ หรือส่งไฟล์ให้ร้านพิมพ์</li>
+            <li>ถ้าพิมพ์จากเบราว์เซอร์ไม่ออก ให้กด <strong>ดาวน์โหลด PDF</strong> หรือ <strong>ส่งออก PNG</strong> เหนือตัวอย่าง แล้วสั่งพิมพ์จากไฟล์</li>
           </ul>
         </div>
       </div>
@@ -493,9 +547,12 @@
           </span>
           <span id="summaryBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">0 ป้าย • 0 หน้า</span>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button id="btnDownloadPdf" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg transition cursor-pointer">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> ดาวน์โหลด PDF
+          </button>
+          <button id="btnExportPng" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-lg transition cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> ส่งออก PNG
           </button>
         </div>
       </div>
@@ -555,7 +612,7 @@
 
   <!-- Camera Scan Modal -->
   <div id="cameraScanModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
-    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-5 space-y-3">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-5 space-y-3 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 id="cameraModalTitle" class="text-base font-bold text-slate-800 flex items-center gap-2">
           <i data-lucide="camera" class="w-4 h-4 text-indigo-600"></i>
@@ -586,7 +643,7 @@
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg" role="status" aria-live="polite">
+  <div id="toast" class="no-print fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-5 sm:right-5 sm:max-w-md z-50 hidden items-center gap-3 bg-slate-900 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg" role="status" aria-live="polite">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
     <span id="toastMsg">บันทึกเรียบร้อย</span>
     <button id="toastAction" type="button" class="hidden text-xs font-bold text-amber-300 hover:text-amber-200 underline cursor-pointer"></button>
@@ -621,7 +678,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       'download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
       'upload': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
       'alert-triangle': '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
-      'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>'
+      'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+      'scan-line': '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+      'camera': '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>'
     };
     function iconSvg(name, cls) {
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="' + (cls || '') + '" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
@@ -693,8 +752,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      'inputUnit', 'inputSku', 'inputQty', 'inputSerialMode', 'serialAutoWrap', 'serialListWrap', 'inputSerialStart', 'inputSerialList', 'serialHint', 'inputBadge', 'inputDetails', 'inputImageFile', 'productImgPreview', 'productImgEmpty', 'btnClearProductImg', 'selectAllCheckbox', 'productListContainer', 'listSearch', 'btnResetSample', 'btnClearAll',
      'settingShopName', 'settingSlogan', 'settingPaperMode', 'settingOrientation', 'sheetSizeWrap', 'rollSizeWrap', 'settingSize', 'settingRollSize', 'customSizeBox', 'sheetPaperWrap', 'settingSheetPaper', 'settingCustomW', 'settingCustomH', 'customSizeHint', 'presetMetaInfo', 'settingTheme', 'settingCurrency',
      'toggleLogo', 'toggleSlogan', 'settingCodeType', 'qrOptions', 'settingQrMode', 'qrUrlBox', 'settingQrUrl', 'toggleDiscount', 'toggleCutLines', 'toggleDate', 'toggleDecimals',
-     'settingStartSlot', 'settingOffsetX', 'settingOffsetY', 'togglePrintAsImage', 'btnTestPrint', 'tipPaper', 'logoFile', 'btnLogoReset', 'logoPreviewImg', 'headerLogoImg',
-     'summaryBadge', 'preflight', 'printArea', 'btnPrint', 'btnDownloadPdf', 'btnOpenImport', 'importModal', 'btnCloseImport', 'btnCancelImport',
+     'settingStartSlot', 'settingOffsetX', 'settingOffsetY', 'togglePrintAsImage', 'btnTestPrint', 'btnOpenPrintTab', 'tipPaper', 'printTipsTitle', 'printTipsSubtitle', 'printTipsList', 'logoFile', 'btnLogoReset', 'logoPreviewImg', 'headerLogoImg',
+     'summaryBadge', 'preflight', 'printArea', 'btnPrint', 'btnDownloadPdf', 'btnExportPng', 'btnOpenImport', 'importModal', 'btnCloseImport', 'btnCancelImport',
      'btnConfirmImport', 'importTextarea', 'importReplaceCheckbox', 'importFile', 'btnDownloadTemplate', 'btnExportCsv', 'toast', 'toastMsg', 'toastAction',
      'scanSyncInput', 'btnScanSync', 'btnCameraScan', 'scanSyncStatus', 'cameraScanModal', 'btnCloseCameraScan', 'cameraScanWrap', 'cameraScanVideo', 'cameraScanHint', 'btnFlipCamera', 'btnPickQrImage', 'cameraScanFile', 'cameraScanManual', 'btnCameraScanManual'
     ].forEach(function (k) { el[k] = $(k); });
@@ -879,16 +938,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var w = code128Widths(text); if (!w) return 0;
       return w.reduce(function (a, b) { return a + b; }, 0) + 20;
     }
-    function generateBarcodeSvg(code, heightPx, widthPct, hideLabel) {
+    function generateBarcodeSvg(code, heightPx, widthPct, hideLabel, centered) {
       var text = String(code || '').trim();
       var w = code128Widths(text);
       if (!w) return '';
       var x = 0, rects = '';
       w.forEach(function (m, i) { if (i % 2 === 0) rects += '<rect x="' + x + '" y="0" width="' + m + '" height="1"/>'; x += m; });
       var total = x;
-      return '<div style="display:flex;flex-direction:column;align-items:flex-start;width:100%;">' +
+      return '<div style="display:flex;flex-direction:column;align-items:' + (centered ? 'center' : 'flex-start') + ';width:100%;">' +
         '<svg viewBox="0 0 ' + total + ' 1" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#000" style="width:' + (widthPct || '70%') + ';height:' + heightPx + 'px;display:block;">' + rects + '</svg>' +
-        (hideLabel ? '' : '<span style="font-size:8px;letter-spacing:0.6px;color:#334155;font-family:monospace,\'Sarabun\',sans-serif;line-height:1.2;margin-top:2px;">รหัสสินค้า: ' + escapeHtml(text) + '</span>') +
+        (hideLabel ? '' : '<span style="font-size:8px;letter-spacing:0.6px;color:#334155;font-family:monospace,\'Sarabun\',sans-serif;line-height:1.3;margin-top:2px;">รหัสสินค้า: ' + escapeHtml(text) + '</span>') +
         '</div>';
     }
 
@@ -980,7 +1039,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           } catch (e) { qrImgCache[text] = ''; }
         }
         if (qrImgCache[text]) {
-          return '<img src="' + qrImgCache[text] + '" alt="QR" style="width:' + mm + 'mm;height:' + mm + 'mm;display:block;flex-shrink:0;background:#fff;image-rendering:pixelated;image-rendering:crisp-edges;" />';
+          return '<img src="' + qrImgCache[text] + '" alt="QR" style="width:' + mm + 'mm;height:' + mm + 'mm;display:block;flex-shrink:0;background:#fff;border:1px solid #e2e8f0;border-radius:4px;box-sizing:border-box;image-rendering:pixelated;image-rendering:crisp-edges;" />';
         }
       }
       var d = '', st;
@@ -1079,7 +1138,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var savings = hasOld ? (Number(item.oldPrice) - Number(item.price)) : 0;
       var pct = discountPct(item);
       var pctBadgeHtml = (s.showDiscount && pct > 0)
-        ? '<span style="display:inline-block;background:' + th.pillBg + ';color:' + th.pillText + ';border:1px solid ' + th.pillBorder + ';border-radius:999px;padding:0 ' + Math.max(4, Math.round(5 * sc)) + 'px;font-weight:800;font-size:' + Math.max(7, Math.round(8.5 * sc)) + 'px;line-height:1.45;white-space:nowrap;vertical-align:middle;">-' + pct + '%</span>'
+        ? '<span style="display:inline-block;background:' + th.pillBg + ';color:' + th.pillText + ';border:1px solid ' + th.pillBorder + ';border-radius:999px;padding:0.5px ' + Math.max(5, Math.round(6 * sc)) + 'px;font-weight:900;font-size:' + Math.max(7.5, Math.round(8.8 * sc)) + 'px;line-height:1.45;white-space:nowrap;vertical-align:middle;">ลด ' + pct + '%</span>'
         : '';
       var todayStr = s.showDate ? todayThai() : '';
       var logoH = L.isMicro ? Math.max(12, Math.round(20 * sc)) : Math.max(15, Math.round(28 * sc));
@@ -1100,8 +1159,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var prodImgSrc = safeImgData(item.image);
 
       function priceHtml(px, extraStyle) {
-        return '<div data-fit data-price style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:' + px + 'px;line-height:1.1;' + (extraStyle || '') + '">' +
-          priceStr + '<span style="font-size:.34em;font-weight:700;color:#475569;margin-left:2px;font-style:normal;letter-spacing:0;">/' + unitTxt + '</span></div>';
+        return '<div data-fit data-price style="width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:' + px + 'px;line-height:1.28;padding:2px 0;' + (extraStyle || '') + '">' +
+          priceStr + '<span style="font-size:.30em;font-weight:700;color:#475569;margin-left:2px;font-style:normal;letter-spacing:0;">/' + unitTxt + '</span></div>';
       }
 
       var headerPadV = L.isMicro ? 3 : Math.max(4, Math.round(4.5 * sc));
@@ -1110,12 +1169,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var headerHtml =
         '<div style="background:' + th.headBg + ';border-bottom:' + (L.isMicro ? 2 : Math.max(2, Math.round(3 * sc))) + 'px solid ' + th.headBorder + ';padding:' + headerPadV + 'px ' + headerPadH + 'px;display:flex;justify-content:space-between;align-items:center;gap:5px;flex-shrink:0;">' +
           '<div style="min-width:0;flex:1;">' +
-            (showSubHeader ? '<div data-sub style="font-size:' + Math.max(6.5, Math.round(8 * sc)) + 'px;font-weight:800;color:' + th.subColor + ';line-height:1.2;letter-spacing:0.45px;">' + th.subLabel + '</div>' : '') +
-            '<div data-fit style="font-size:' + Math.max(9.5, Math.round((isSerialTheme ? 14 : 15.5) * sc)) + 'px;font-weight:800;color:' + th.headText + ';line-height:1.2;white-space:nowrap;overflow:hidden;">' + escapeHtml(badgeRaw || th.defaultBadge) + '</div>' +
+            (showSubHeader ? '<div data-sub style="font-size:' + Math.max(6.5, Math.round(8 * sc)) + 'px;font-weight:800;color:' + th.subColor + ';line-height:1.3;letter-spacing:0.45px;">' + th.subLabel + '</div>' : '') +
+            '<div data-fit style="font-size:' + Math.max(9.5, Math.round((isSerialTheme ? 14 : 15.5) * sc)) + 'px;font-weight:800;color:' + th.headText + ';line-height:1.42;padding:1px 0;white-space:nowrap;overflow:hidden;">' + escapeHtml(badgeRaw || th.defaultBadge) + '</div>' +
           '</div>' +
           (s.showLogo
             ? '<div style="background:#ffffff;border-radius:4px;padding:1.5px 4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><img src="' + logoSrc + '" alt="" style="height:' + Math.round(logoH * 0.82) + 'px;width:auto;max-width:' + Math.round(44 * sc) + 'px;object-fit:contain;display:block;' + th.logoFilter + '" /></div>'
-            : '<span style="font-size:' + Math.max(7.5, Math.round(9 * sc)) + 'px;color:' + th.headText + ';font-weight:700;flex-shrink:0;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + shopHtml + '</span>') +
+            : '<span style="font-size:' + Math.max(7.5, Math.round(9 * sc)) + 'px;color:' + th.headText + ';font-weight:700;flex-shrink:0;max-width:45%;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + shopHtml + '</span>') +
         '</div>';
 
       var footerPadV = L.isMicro ? 2 : Math.max(2.5, Math.round(3 * sc));
@@ -1123,12 +1182,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var footerRight = isSerialTheme ? todayStr : th.footTag;
       var footerHtml =
         '<div style="background:' + th.footBg + ';color:' + th.footText + ';' + (th.footBorderTop ? 'border-top:' + th.footBorderTop + ';' : '') + 'padding:' + footerPadV + 'px ' + footerPadH + 'px;display:flex;justify-content:space-between;align-items:center;gap:4px;flex-shrink:0;">' +
-          '<span data-sub style="font-size:' + Math.max(7, Math.round(9.5 * sc)) + 'px;font-weight:800;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (sloganText || shopHtml) + '</span>' +
-          (footerRight ? '<span data-sub style="font-size:' + Math.max(6.5, Math.round(8 * sc)) + 'px;font-weight:700;color:' + th.footTagColor + ';white-space:nowrap;flex-shrink:0;">' + escapeHtml(footerRight) + '</span>' : '') +
+          '<span data-sub style="font-size:' + Math.max(7, Math.round(9.5 * sc)) + 'px;font-weight:800;line-height:1.48;padding:1px 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (sloganText || shopHtml) + '</span>' +
+          (footerRight ? '<span data-sub style="font-size:' + Math.max(6.5, Math.round(8 * sc)) + 'px;font-weight:700;color:' + th.footTagColor + ';line-height:1.4;white-space:nowrap;flex-shrink:0;">' + escapeHtml(footerRight) + '</span>' : '') +
         '</div>';
 
       var oldPriceBlock = hasOld
-        ? '<div data-sub style="display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-size:' + Math.max(7, Math.round(8.5 * sc)) + 'px;color:#334155;line-height:1.3;">' +
+        ? '<div data-sub style="display:flex;align-items:center;flex-wrap:wrap;gap:3px;font-size:' + Math.max(7, Math.round(8.5 * sc)) + 'px;color:#334155;line-height:1.45;">' +
             '<span>' + th.oldLabel + ' <span style="text-decoration:line-through;color:#64748b;">' + formatPriceDisplay(item.oldPrice) + '</span></span>' +
             '<span style="font-weight:800;color:' + th.priceColor + ';">' + th.saveLabel + ' ' + formatPriceDisplay(savings) + '</span>' +
             pctBadgeHtml +
@@ -1136,14 +1195,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         : '';
 
       var snBoxHtml = isSerialTheme
-        ? '<div style="border:1.5px solid #0f172a;border-radius:4px;padding:' + Math.max(2, Math.round(3 * sc)) + 'px ' + Math.max(4, Math.round(6 * sc)) + 'px;background:#f8fafc;margin:1px 0;">' +
-            '<div data-sub style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;font-weight:700;color:#334155;">' +
-              '<span>S/N</span>' +
-              (item.sku ? '<span style="font-family:monospace,Sarabun,sans-serif;color:#475569;">SKU: ' + escapeHtml(item.sku) + '</span>' : '') +
-            '</div>' +
-            '<div data-fit style="font-family:monospace,Sarabun,sans-serif;font-size:' + Math.max(9, Math.round(12.5 * sc)) + 'px;font-weight:800;color:#000000;white-space:nowrap;overflow:hidden;">' + escapeHtml(activeSerial || 'ยังไม่ระบุ S/N') + '</div>' +
-            (showSerialBarcode ? '<div data-barcode style="margin-top:2px;">' + generateBarcodeSvg(activeSerial, Math.max(9, L.barcodeH - 2), L.barcodeW, true) + '</div>' : '') +
-          '</div>'
+        ? (L.isMicro
+            ? '<div style="border:1px solid #0f172a;border-radius:3px;padding:1px 4px;background:#f8fafc;display:flex;align-items:center;gap:3px;min-width:0;">' +
+                '<span data-sub style="font-size:6.5px;font-weight:800;color:#334155;flex-shrink:0;">S/N</span>' +
+                '<div data-fit style="font-family:monospace,Sarabun,sans-serif;font-size:8.5px;font-weight:800;color:#000000;line-height:1.3;white-space:nowrap;overflow:hidden;min-width:0;flex:1;">' + escapeHtml(activeSerial || 'ยังไม่ระบุ S/N') + '</div>' +
+              '</div>'
+            : '<div style="border:1.5px solid #0f172a;border-radius:4px;padding:' + Math.max(2, Math.round(3 * sc)) + 'px ' + Math.max(4, Math.round(6 * sc)) + 'px;background:#f8fafc;margin:1px 0;">' +
+                '<div data-sub style="display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;font-weight:700;color:#334155;line-height:1.35;">' +
+                  '<span>S/N</span>' +
+                  (item.sku ? '<span style="font-family:monospace,Sarabun,sans-serif;color:#475569;">SKU: ' + escapeHtml(item.sku) + '</span>' : '') +
+                '</div>' +
+                '<div data-fit style="font-family:monospace,Sarabun,sans-serif;font-size:' + Math.max(9, Math.round(12.5 * sc)) + 'px;font-weight:800;color:#000000;line-height:1.38;padding:1px 0;white-space:nowrap;overflow:hidden;">' + escapeHtml(activeSerial || 'ยังไม่ระบุ S/N') + '</div>' +
+                (showSerialBarcode ? '<div data-barcode style="margin-top:2px;">' + generateBarcodeSvg(activeSerial, Math.max(9, L.barcodeH - 2), L.barcodeW, true) + '</div>' : '') +
+              '</div>')
         : '';
 
       var imgBoxInner = prodImgSrc
@@ -1161,7 +1225,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         } else if (stripBarcodeVal) {
           codeColHtml = '<div data-barcode style="width:' + Math.round(clamp(L.w * 0.24, 28, 46)) + 'mm;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;padding-left:4px;border-left:1px dashed #cbd5e1;">' + generateBarcodeSvg(stripBarcodeVal, L.barcodeH, '100%', showSerialBarcode) + '</div>';
         }
-        var stripImgHtml = (isRecTheme && L.showImg)
+        var stripImgHtml = (isRecTheme && L.showImg && prodImgSrc)
           ? '<div style="width:' + Math.round(clamp(L.h * 0.72, 16, 36)) + 'mm;align-self:stretch;border:1px solid #ddd6fe;border-radius:5px;background:#faf5ff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;flex-shrink:0;">' + imgBoxInner + '</div>'
           : '';
         return '' +
@@ -1170,14 +1234,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<div data-tag-body style="padding:' + stripPadV + 'mm ' + stripPadH + 'mm;flex:1;display:flex;align-items:center;gap:' + Math.max(4, Math.round(6 * sc)) + 'px;min-height:0;">' +
             stripImgHtml +
             '<div style="flex:1.25;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;">' +
-              (L.h < 34 ? '<div data-sub style="display:inline-block;align-self:flex-start;background:' + th.headBg + ';color:' + th.headText + ';font-size:8px;font-weight:800;padding:1px 6px;border-radius:4px;">' + escapeHtml(badgeRaw || th.defaultBadge) + '</div>' : '') +
-              '<div data-clamp style="font-size:' + Math.max(9.5, Math.round(12 * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
-              (isSerialTheme && activeSerial ? '<div data-fit style="font-family:monospace,Sarabun,sans-serif;font-size:' + Math.max(8, Math.round(10.5 * sc)) + 'px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;">S/N: ' + escapeHtml(activeSerial) + '</div>' : '') +
-              (isRecTheme && detailsHtml && L.h >= 40 ? '<div data-details style="font-size:' + Math.max(7.5, Math.round(8.5 * sc)) + 'px;color:#475569;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + detailsHtml + '</div>' : '') +
-              ((!stripBarcodeVal && item.sku) || todayStr ? '<div data-sub style="font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (item.sku && !stripBarcodeVal ? '#' + escapeHtml(item.sku) + ' ' : '') + todayStr + '</div>' : '') +
+              (L.h < 34 ? '<div data-sub style="display:inline-block;align-self:flex-start;background:' + th.headBg + ';color:' + th.headText + ';font-size:8px;font-weight:800;line-height:1.4;padding:1px 6px;border-radius:4px;">' + escapeHtml(badgeRaw || th.defaultBadge) + '</div>' : '') +
+              '<div data-clamp style="font-size:' + Math.max(9.5, Math.round(12 * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.44;padding:1px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
+              (isSerialTheme && activeSerial ? '<div data-fit style="font-family:monospace,Sarabun,sans-serif;font-size:' + Math.max(8, Math.round(10.5 * sc)) + 'px;font-weight:800;color:#0f172a;line-height:1.38;white-space:nowrap;overflow:hidden;">S/N: ' + escapeHtml(activeSerial) + '</div>' : '') +
+              (isRecTheme && detailsHtml && L.h >= 40 ? '<div data-details style="font-size:' + Math.max(7.5, Math.round(8.5 * sc)) + 'px;color:#475569;line-height:1.42;padding-bottom:1px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + detailsHtml + '</div>' : '') +
+              ((!stripBarcodeVal && item.sku) || todayStr ? '<div data-sub style="font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;color:#64748b;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + (item.sku && !stripBarcodeVal ? '#' + escapeHtml(item.sku) + ' ' : '') + todayStr + '</div>' : '') +
             '</div>' +
             '<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:2px;">' +
-              priceHtml(Math.max(16, Math.round(28 * sc)), 'text-align:right;font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.5px;') +
+              priceHtml(Math.max(18, Math.round(34 * sc)), 'text-align:right;font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.5px;') +
               oldPriceBlock +
             '</div>' +
             codeColHtml +
@@ -1193,13 +1257,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       /* 4. ป้ายม่วง "สินค้าแนะนำ" */
       if (isRecTheme) {
-        var imgColHtml = L.showImg
+        var showRecImg = L.showImg && !!prodImgSrc;
+        var imgColHtml = showRecImg
           ? (L.imgMode === 'top'
               ? '<div style="height:' + Math.round(clamp(L.h * 0.24, 14, 30)) + 'mm;width:100%;border:1px solid #ddd6fe;border-radius:5px;background:#faf5ff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:2px;flex-shrink:0;">' + imgBoxInner + '</div>'
-              : '<div style="width:35%;min-width:0;border:1px solid #ddd6fe;border-radius:6px;background:#faf5ff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px;">' + imgBoxInner + '</div>')
+              : '<div style="width:36%;min-width:0;border:1px solid #ddd6fe;border-radius:6px;background:#faf5ff;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:3px;">' + imgBoxInner + '</div>')
           : '';
         var mainFlexDir = (L.imgMode === 'top') ? 'column' : 'row';
-        var showDetailsNow = detailsHtml && (!L.isMicro || !L.showImg);
+        var showDetailsNow = detailsHtml && (!L.isMicro || !showRecImg);
+        var recPriceStyle = showRecImg
+          ? 'font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.4px;'
+          : 'text-align:center;font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.5px;';
+        var recPriceWrap = showRecImg
+          ? '<div style="margin-top:1px;">' + priceHtml(Math.max(17, Math.round(30 * sc)), recPriceStyle) + oldPriceBlock + '</div>'
+          : '<div style="background:#faf5ff;border:1px solid #ddd6fe;border-radius:6px;padding:' + (L.isMicro ? '1px 3px' : Math.max(2, Math.round(2.5 * sc)) + 'px ' + Math.max(4, Math.round(5 * sc)) + 'px') + ';margin-top:2px;">' + priceHtml(Math.max(18, Math.round(34 * sc)), recPriceStyle) + '</div>' + (oldPriceBlock ? '<div style="margin-top:2px;display:flex;justify-content:center;">' + oldPriceBlock + '</div>' : '');
         return '' +
         '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid ' + th.border + ';background:' + th.bg + ';">' +
           headerHtml +
@@ -1207,16 +1278,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             '<div style="display:flex;flex-direction:' + mainFlexDir + ';gap:' + Math.max(3, Math.round(5 * sc)) + 'px;flex:1;min-height:0;align-items:stretch;">' +
               imgColHtml +
               '<div style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:2px;">' +
-                '<div style="min-height:0;">' +
-                  '<div data-clamp style="font-size:' + Math.max(8.5, Math.round(11.5 * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
+                '<div style="min-height:0;' + (showRecImg ? '' : 'text-align:center;') + '">' +
+                  '<div data-clamp style="font-size:' + Math.max(8.5, Math.round((showRecImg ? 11.5 : 12) * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.44;padding:1px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
                   (showDetailsNow
-                    ? '<div data-details style="font-size:' + Math.max(7, Math.round(8.8 * sc)) + 'px;color:#475569;line-height:1.3;margin-top:' + Math.max(1, Math.round(2.5 * sc)) + 'px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">' + detailsHtml + '</div>'
+                    ? '<div data-details style="font-size:' + Math.max(7, Math.round(8.8 * sc)) + 'px;color:#475569;line-height:1.42;padding-bottom:1px;margin-top:' + Math.max(1, Math.round(2.5 * sc)) + 'px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;">' + detailsHtml + '</div>'
                     : '') +
                 '</div>' +
-                '<div style="margin-top:1px;">' +
-                  priceHtml(Math.max(15, Math.round(24 * sc)), 'font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.4px;') +
-                  oldPriceBlock +
-                '</div>' +
+                '<div>' + recPriceWrap + '</div>' +
               '</div>' +
             '</div>' +
             ((showSkuBarcode || qrHtml || item.sku || todayStr) && !L.isMicro
@@ -1241,11 +1309,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid ' + th.border + ';background:' + th.bg + ';">' +
           headerHtml +
           '<div data-tag-body style="padding:' + bodyPadV + 'mm ' + bodyPadH + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;gap:' + bodyGap + 'px;">' +
-            '<div data-clamp style="font-size:' + Math.max(8.5, Math.round(12 * sc)) + 'px;font-weight:800;color:#000000;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
+            '<div data-clamp style="font-size:' + Math.max(8.5, Math.round(12 * sc)) + 'px;font-weight:800;color:#000000;line-height:1.44;padding:1px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
             snBoxHtml +
             '<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:5px;">' +
               '<div style="flex:1;min-width:0;">' +
-                priceHtml(Math.max(15, Math.round(25 * sc)), 'font-weight:900;color:#000000;letter-spacing:-0.4px;') +
+                priceHtml(Math.max(17, Math.round(31 * sc)), 'font-weight:900;color:#000000;letter-spacing:-0.4px;') +
                 oldPriceBlock +
               '</div>' + qrHtml +
             '</div>' +
@@ -1256,23 +1324,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
       /* 1 & 2. ป้ายแดงโปรโมชั่น / ป้ายเหลืองเคลียร์สต็อก */
       var priceBgBox = (s.theme === 'promo_red')
-        ? 'background:#fff5f5;border:1px solid #fecaca;border-radius:6px;padding:' + (L.isMicro ? '1px 3px' : Math.max(2, Math.round(2.5 * sc)) + 'px ' + Math.max(4, Math.round(5 * sc)) + 'px') + ';'
-        : 'background:#fef9c3;border:1px solid #fde047;border-radius:6px;padding:' + (L.isMicro ? '1px 3px' : Math.max(2, Math.round(2.5 * sc)) + 'px ' + Math.max(4, Math.round(5 * sc)) + 'px') + ';';
+        ? 'background:#fff5f5;border:1.5px solid #fca5a5;border-radius:6px;padding:' + (L.isMicro ? '1px 3px' : Math.max(2, Math.round(2.5 * sc)) + 'px ' + Math.max(4, Math.round(5 * sc)) + 'px') + ';'
+        : 'background:#fef9c3;border:1.5px solid #facc15;border-radius:6px;padding:' + (L.isMicro ? '1px 3px' : Math.max(2, Math.round(2.5 * sc)) + 'px ' + Math.max(4, Math.round(5 * sc)) + 'px') + ';';
 
       return '' +
       '<div class="price-tag" style="width:' + preset.widthMm + 'mm;height:' + preset.heightMm + 'mm;border:2px solid ' + th.border + ';background:' + th.bg + ';">' +
         headerHtml +
         '<div data-tag-body style="padding:' + bodyPadV + 'mm ' + bodyPadH + 'mm;flex:1;display:flex;flex-direction:column;justify-content:space-between;min-height:0;gap:' + bodyGap + 'px;">' +
-          (showSkuBarcode ? '<div data-barcode style="margin-bottom:1px;">' + generateBarcodeSvg(item.sku, L.barcodeH, L.barcodeW) + '</div>' : '') +
-          '<div data-clamp style="text-align:center;font-size:' + Math.max(8.5, Math.round(12 * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
+          (showSkuBarcode ? '<div data-barcode style="margin-bottom:1px;">' + generateBarcodeSvg(item.sku, L.barcodeH, L.barcodeW, false, true) + '</div>' : '') +
+          '<div data-clamp style="text-align:center;font-size:' + Math.max(8.5, Math.round(12 * sc)) + 'px;font-weight:800;color:' + th.nameColor + ';line-height:1.44;padding:1px 0 2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">' + nameHtml + '</div>' +
           '<div style="' + priceBgBox + '">' +
-            priceHtml(Math.max(16, Math.round(31 * sc)), 'text-align:center;font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.6px;') +
+            priceHtml(Math.max(18, Math.round(38 * sc)), 'text-align:center;font-weight:900;color:' + th.priceColor + ';letter-spacing:-0.6px;') +
           '</div>' +
           (hasOld || qrHtml || (item.sku && !showSkuBarcode) || todayStr
             ? '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:4px;">' +
                 '<div style="min-width:0;flex:1;">' + oldPriceBlock + '</div>' +
                 '<div style="display:flex;align-items:flex-end;gap:' + Math.round(4 * sc) + 'px;flex-shrink:0;">' +
-                  '<div data-sub style="text-align:right;color:#64748b;font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;line-height:1.25;">' +
+                  '<div data-sub style="text-align:right;color:#64748b;font-size:' + Math.max(6.5, Math.round(7.5 * sc)) + 'px;line-height:1.4;">' +
                     (item.sku && !showSkuBarcode ? '<div style="white-space:nowrap;">#' + escapeHtml(item.sku) + '</div>' : '') +
                     (todayStr ? '<div style="white-space:nowrap;">' + todayStr + '</div>' : '') +
                   '</div>' + qrHtml +
@@ -1309,7 +1377,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? preset.paper + ' ' + preset.orientation
         : preset.paperW + 'mm ' + preset.paperH + 'mm';
       el.dynamicPageStyle.textContent = '@page { size: ' + pageSize + '; margin: 0; }';
-      el.tipPaper.textContent = paperDesc;
+      syncPrintTips(paperDesc);
       el.settingStartSlot.max = perPage;
       el.settingStartSlot.disabled = perPage <= 1;
       el.settingStartSlot.classList.toggle('bg-slate-100', perPage <= 1);
@@ -1558,8 +1626,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           ? '<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">S/N: ' + escapeHtml(snList[0]) + (snList.length > 1 ? ' → ' + escapeHtml(snList[snList.length - 1]) : '') + '</span>'
           : '';
         return '' +
-        '<div class="p-3 sm:px-4 flex items-start gap-3 hover:bg-slate-50/80 transition" data-id="' + escapeHtml(item.id) + '">' +
-          '<input type="checkbox" class="item-toggle mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" ' + (item.selected ? 'checked' : '') + ' aria-label="เลือกพิมพ์" />' +
+        '<div class="p-3 sm:px-4 flex flex-wrap sm:flex-nowrap items-start gap-2.5 sm:gap-3 hover:bg-slate-50/80 transition" data-id="' + escapeHtml(item.id) + '">' +
+          '<input type="checkbox" class="item-toggle mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" ' + (item.selected ? 'checked' : '') + ' aria-label="เลือกพิมพ์" />' +
           '<div class="flex-1 min-w-0">' +
             '<div class="flex items-center gap-1.5 flex-wrap">' +
               '<p class="text-sm font-semibold text-slate-800 truncate">' + escapeHtml(item.name) + '</p>' +
@@ -1572,7 +1640,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               snBadge +
             '</div>' +
           '</div>' +
-          '<div class="flex items-center gap-1 shrink-0">' +
+          '<div class="flex items-center gap-1 shrink-0 ml-auto">' +
             (isListMode
               ? '<span class="px-2 py-1 text-[11px] font-semibold text-slate-700 border border-slate-200 rounded-lg bg-slate-50">' + snList.length + ' S/N</span>'
               : '<div class="flex items-center border border-slate-200 rounded-lg bg-white">' +
@@ -2447,7 +2515,49 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       downloadCsv('คิวป้ายราคา.csv', [CSV_HEAD].concat(state.products.map(function (p) { return [p.name, p.price, p.oldPrice || '', p.unit, p.sku, p.qty, p.badge, p.serialMode || 'auto', p.serial || '', p.details || '']; })));
     });
 
-    /* ============ Print ============ */
+    /* ============ Print & Multi-Device Export ============ */
+    function detectDeviceProfile() {
+      var ua = navigator.userAgent || '';
+      var isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (isIos) return 'ios_safari';
+      var isMobile = /Android|webOS|BlackBerry|IEMobile|Opera Mini|Mobile|Tablet/i.test(ua) ||
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 1024);
+      if (isMobile) return 'mobile_other';
+      return 'desktop';
+    }
+    function syncPrintTips(paperDesc) {
+      var prof = detectDeviceProfile();
+      var pTxt = escapeHtml(paperDesc || 'A4 แนวตั้ง (210×297 มม.)');
+      if (!el.printTipsTitle || !el.printTipsSubtitle || !el.printTipsList) return;
+      if (prof === 'ios_safari') {
+        el.printTipsTitle.textContent = 'วิธีพิมพ์บน iPhone / iPad (Safari)';
+        el.printTipsSubtitle.textContent = 'รองรับการสั่งพิมพ์ผ่าน AirPrint และบันทึกไฟล์ PDF / PNG';
+        el.printTipsList.innerHTML =
+          '<li>ขนาดที่เลือก: <strong>' + pTxt + '</strong></li>' +
+          '<li>กดปุ่ม <strong>สั่งพิมพ์</strong> ด้านบนเพื่อเปิดหน้าต่าง <strong>AirPrint</strong> ของ iPhone/iPad ได้ทันที (ไม่ต้องใช้ Ctrl + P)</li>' +
+          '<li>ในหน้าต่าง AirPrint ตรวจเลือกขนาดกระดาษให้ตรง (เช่น A4 หรือ A6)</li>' +
+          '<li>หากสีพื้นหลังหรือฟอนต์ไทยขาด ให้เปิด <strong>พิมพ์เป็นภาพความคมชัดสูง (Raster)</strong> ด้านบน</li>' +
+          '<li>หรือกด <strong>ดาวน์โหลด PDF</strong> / <strong>ส่งออก PNG</strong> เพื่อส่งเข้าแอปเครื่องพิมพ์หรือแชร์ต่อได้ทันที</li>';
+      } else if (prof === 'mobile_other') {
+        el.printTipsTitle.textContent = 'วิธีพิมพ์บนมือถือ / แท็บเล็ต';
+        el.printTipsSubtitle.textContent = 'รองรับระบบพิมพ์ของเครื่องและการส่งออก PDF / PNG';
+        el.printTipsList.innerHTML =
+          '<li>ขนาดที่เลือก: <strong>' + pTxt + '</strong></li>' +
+          '<li>กดปุ่ม <strong>สั่งพิมพ์</strong> เพื่อเปิดหน้าต่างเลือกเครื่องพิมพ์ของอุปกรณ์</li>' +
+          '<li>ตั้งขนาดกระดาษให้ตรงกับที่เลือก และปิดระยะขอบ/หัวท้ายถ้าเครื่องพิมพ์รองรับ</li>' +
+          '<li>หากใช้แอปพิมพ์สติกเกอร์/ความร้อน แนะนำกด <strong>ส่งออก PNG</strong> หรือ <strong>ดาวน์โหลด PDF</strong> เพื่อเปิดพิมพ์ในแอปโดยตรง</li>';
+      } else {
+        el.printTipsTitle.textContent = 'ตั้งค่าในหน้าต่างพิมพ์ของเบราว์เซอร์';
+        el.printTipsSubtitle.textContent = 'ใช้ Chrome หรือ Edge บน Windows กับเครื่องพิมพ์ HP Smart Tank 580 จะได้ผลแม่นที่สุด';
+        el.printTipsList.innerHTML =
+          '<li>ขนาดกระดาษ (Paper size): <strong>' + pTxt + '</strong></li>' +
+          '<li>ระยะขอบ (Margins): <strong>ไม่มี / None</strong></li>' +
+          '<li>มาตราส่วน (Scale): <strong>100%</strong> (อย่าเลือก "Fit to page")</li>' +
+          '<li>ติ๊ก <strong>Background graphics</strong> เพื่อให้พื้นสีและแถบสีพิมพ์ออก</li>' +
+          '<li>ปิด "Headers and footers" (หัว-ท้ายกระดาษ)</li>' +
+          '<li>ถ้าพิมพ์จากเบราว์เซอร์เพี้ยน ให้เปิด <strong>พิมพ์เป็นภาพความคมชัดสูง (Raster)</strong> หรือกด <strong>ดาวน์โหลด PDF</strong> / <strong>ส่งออก PNG</strong></li>';
+      }
+    }
     function afterFonts(fn) {
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(fn); else fn();
     }
@@ -2455,7 +2565,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function collectCss() {
       var out = '';
       document.querySelectorAll('style').forEach(function (s) { if (s.id !== 'dynamicPageStyle') out += s.textContent; });
-      return out;
+      return out.replace(/\]\]>/g, ']]&gt;');
     }
     function sheetToPng(sheet, wMm, hMm, css, mime, quality) {
       return new Promise(function (resolve, reject) {
@@ -2468,7 +2578,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<style><![CDATA[' + css + ']]></style>' + xml + '</div></foreignObject></svg>';
         var url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); // data URL (a blob URL would taint the canvas)
         var img = new Image();
-        img.onload = function () {
+        var draw = function () {
           try {
             var c = document.createElement('canvas');
             c.width = Math.round(W * SCALE); c.height = Math.round(H * SCALE);
@@ -2478,6 +2588,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             var data = c.toDataURL(mime || 'image/png', quality);
             resolve(data);
           } catch (e) { reject(e); }
+        };
+        img.onload = function () {
+          if (img.decode) img.decode().then(draw, draw); else draw();
         };
         img.onerror = function () { reject(new Error('image load failed')); };
         img.src = url;
@@ -2537,6 +2650,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       push('trailer\n<< /Size ' + total + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
       return new Blob(chunks, { type: 'application/pdf' });
     }
+    function timestampTag() {
+      var d = new Date(), pad = function (x) { return ('0' + x).slice(-2); };
+      return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes());
+    }
     function downloadPdf() {
       if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อน'); return; }
       renderOpts.test = false; renderPreview();
@@ -2556,21 +2673,72 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         });
         chain.then(function () {
           var blob = buildPdf(pages);
-          var d = new Date(), pad = function (x) { return ('0' + x).slice(-2); };
-          var name = 'price-tags-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + '.pdf';
+          var name = 'price-tags-' + timestampTag() + '.pdf';
           var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
           document.body.appendChild(a); a.click(); document.body.removeChild(a);
           setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
           showToast('ได้ไฟล์ ' + name + ' (' + pages.length + ' หน้า) แล้ว', null, 5000);
-        }).catch(function () { showToast('สร้าง PDF ไม่สำเร็จ ลองใช้ Save as PDF ในหน้าต่างพิมพ์แทน'); });
+        }).catch(function () { showToast('สร้าง PDF ไม่สำเร็จ ลองกด "สั่งพิมพ์" แล้วเลือก Save as PDF แทน'); });
       });
     }
     el.btnDownloadPdf.addEventListener('click', downloadPdf);
 
-    /* ---- Print from a static copy in a hidden iframe: no scripts/observers run during the print preview ---- */
+    /* ---- Direct PNG Export (+ Web Share on mobile/iPad) ---- */
+    function exportPng() {
+      if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อน'); return; }
+      renderOpts.test = false; renderPreview();
+      showToast('กำลังสร้างรูปภาพ PNG...');
+      afterFonts(function () {
+        autoFit();
+        var css = collectCss(), frames = Array.prototype.slice.call(el.printArea.querySelectorAll('.sheet-frame')), items = [], chain = Promise.resolve();
+        var stamp = timestampTag();
+        frames.forEach(function (f, idx) {
+          chain = chain.then(function () {
+            var wMm = parseFloat(f.dataset.w), hMm = parseFloat(f.dataset.h);
+            return sheetToPng(f.firstElementChild, wMm, hMm, css, 'image/png').then(function (data) {
+              var blob = new Blob([dataUrlToBytes(data)], { type: 'image/png' });
+              var fname = frames.length > 1 ? ('price-tags-' + stamp + '-p' + (idx + 1) + '.png') : ('price-tags-' + stamp + '.png');
+              items.push({ blob: blob, name: fname });
+            });
+          });
+        });
+        chain.then(function () {
+          var triggerDownload = function () {
+            items.forEach(function (it, i) {
+              setTimeout(function () {
+                var a = document.createElement('a'); a.href = URL.createObjectURL(it.blob); a.download = it.name;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+              }, i * 240);
+            });
+            showToast('ส่งออกรูป PNG จำนวน ' + items.length + ' หน้าแล้ว', null, 4500);
+          };
+          var prof = detectDeviceProfile();
+          if (prof !== 'desktop' && typeof File !== 'undefined' && navigator.canShare && navigator.share) {
+            try {
+              var files = items.map(function (it) { return new File([it.blob], it.name, { type: 'image/png' }); });
+              if (navigator.canShare({ files: files })) {
+                navigator.share({ files: files, title: 'ป้ายราคาสินค้า' })
+                  .then(function () { showToast('แชร์ / บันทึกรูป PNG แล้ว'); })
+                  .catch(function (err) {
+                    if (err && err.name === 'AbortError') { hideToast(); return; }
+                    triggerDownload();
+                  });
+                return;
+              }
+            } catch (e) { /* fall back to download */ }
+          }
+          triggerDownload();
+        }).catch(function () { showToast('สร้างไฟล์ PNG ไม่สำเร็จ ลองใช้คำสั่งพิมพ์แทน'); });
+      });
+    }
+    if (el.btnExportPng) el.btnExportPng.addEventListener('click', exportPng);
+
+    /* ---- Print from a static copy in a hidden iframe (Desktop) or main document (iOS/Mobile) ---- */
     function removePrintFrame() { var f = document.getElementById('printFrame'); if (f) f.remove(); }
     function printViaFrame() {
       removePrintFrame();
+      var wasTest = !!renderOpts.test;
       var html = buildPrintDoc(false);
       var f = document.createElement('iframe');
       f.id = 'printFrame'; f.setAttribute('aria-hidden', 'true');
@@ -2581,9 +2749,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         // load fires for the empty about:blank first; only print once the real document is there
         if (printed || !w.document.getElementById('printArea')) return;
         printed = true;
+        var restoreTest = function () {
+          if (wasTest && renderOpts.test) { renderOpts.test = false; renderPreview(); }
+        };
         var go = function () {
-          try { w.addEventListener('afterprint', function () { setTimeout(removePrintFrame, 300); }); w.focus(); w.print(); }
-          catch (e) { showToast('สั่งพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม ดาวน์โหลด PDF แทน'); }
+          try {
+            w.addEventListener('afterprint', function () { restoreTest(); setTimeout(removePrintFrame, 300); });
+            w.focus(); w.print();
+          } catch (e) {
+            restoreTest();
+            showToast('สั่งพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม ดาวน์โหลด PDF แทน');
+          }
         };
         if (w.document.fonts && w.document.fonts.ready) w.document.fonts.ready.then(function () { setTimeout(go, 150); }); else setTimeout(go, 300);
       };
@@ -2591,22 +2767,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       f.srcdoc = html;
       setTimeout(removePrintFrame, 10 * 60 * 1000);
     }
-    /* ---- Open a static print page in a new tab; the user presses Ctrl+P there (same path as a normal web page) ---- */
+    /* ---- Open a static print page in a new tab (optional desktop helper / mobile tap-to-print) ---- */
     function buildPrintDoc(banner) {
+      var prof = detectDeviceProfile();
+      var preset = getActivePreset();
+      var bannerHtml = '';
+      if (banner) {
+        bannerHtml = prof === 'desktop'
+          ? '<div class="no-print" style="position:sticky;top:0;z-index:10;background:#fef3c7;border-bottom:2px solid #f59e0b;padding:12px 16px;font:700 14px/1.5 Sarabun,Tahoma,sans-serif;color:#78350f;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span>พร้อมพิมพ์แล้ว (' + escapeHtml(preset.paper) + ') — กดปุ่มพิมพ์หรือ <span style="background:#fff;border:1px solid #d97706;border-radius:6px;padding:1px 8px;">Ctrl + P</span> (Scale = 100%)</span><button type="button" onclick="window.print()" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;">สั่งพิมพ์เลย</button></div>'
+          : '<div class="no-print" style="position:sticky;top:0;z-index:10;background:#eef2ff;border-bottom:2px solid #6366f1;padding:12px 16px;font:700 14px/1.5 Sarabun,Tahoma,sans-serif;color:#1e1b4b;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;"><span>พร้อมพิมพ์ (' + escapeHtml(preset.paper) + ')</span><button type="button" onclick="window.print()" style="background:#4f46e5;color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;">แตะเพื่อสั่งพิมพ์ / AirPrint</button></div>';
+      }
       return '<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ป้ายราคาสินค้า</title><style>' + collectCss() + '</style><style>' +
-        el.dynamicPageStyle.textContent + '</style></head><body>' + (banner ? '<div class="no-print" style="position:sticky;top:0;z-index:10;background:#fef3c7;border-bottom:2px solid #f59e0b;padding:12px 16px;font:700 15px/1.5 Tahoma,sans-serif;color:#78350f;">พร้อมพิมพ์แล้ว — กด <span style="background:#fff;border:1px solid #d97706;border-radius:6px;padding:1px 8px;">Ctrl + P</span> เพื่อสั่งพิมพ์ (ตั้ง Paper size = ' + escapeHtml(getActivePreset().paper) + ', Scale = 100%) เมื่อพิมพ์เสร็จปิดแท็บนี้ได้เลย</div>' : '') +
+        el.dynamicPageStyle.textContent + '</style></head><body>' + bannerHtml +
         '<div id="printArea">' + el.printArea.innerHTML + '</div></body></html>';
     }
     function openPrintTab() {
       var w = null;
       try { w = window.open('', '_blank'); } catch (e) { w = null; }
-      if (!w) { showToast('เบราว์เซอร์บล็อกแท็บใหม่ จึงพิมพ์แบบเดิมแทน'); doPrint(); return; }
+      if (!w) { showToast('เบราว์เซอร์บล็อกแท็บใหม่ จึงเปิดหน้าต่างพิมพ์โดยตรงแทน'); doPrint(); return; }
       try { w.document.open(); w.document.write('<!DOCTYPE html><meta charset="UTF-8"><title>กำลังเตรียมหน้าพิมพ์...</title><body style="font:16px Tahoma,sans-serif;padding:24px">กำลังเตรียมหน้าพิมพ์...</body>'); w.document.close(); } catch (e) { /* ignore */ }
       renderPreview();
       afterFonts(function () {
         autoFit();
         try { w.document.open(); w.document.write(buildPrintDoc(true)); w.document.close(); w.focus(); if (renderOpts.test) { renderOpts.test = false; renderPreview(); } }
-        catch (e) { try { w.close(); } catch (e2) { /* ignore */ } showToast('เปิดหน้าพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม ดาวน์โหลด PDF'); }
+        catch (e) { try { w.close(); } catch (e2) { /* ignore */ } showToast('เปิดหน้าพิมพ์ไม่สำเร็จ ลองใช้ปุ่ม สั่งพิมพ์ หรือ ดาวน์โหลด PDF'); }
       });
     }
     function doPrint() {
@@ -2614,26 +2798,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       renderPreview();
       afterFonts(function () {
         autoFit();
-        if (!state.settings.printAsImage) { printViaFrame(); return; }
-        showToast('กำลังเตรียมภาพสำหรับพิมพ์...');
-        buildRasterPages().then(function () { hideToast(); window.print(); })
-          .catch(function () { cleanupRaster(); showToast('สร้างภาพไม่สำเร็จ จะพิมพ์แบบปกติแทน'); window.print(); });
+        var prof = detectDeviceProfile();
+        if (state.settings.printAsImage) {
+          showToast('กำลังเตรียมภาพสำหรับพิมพ์...');
+          buildRasterPages().then(function () { hideToast(); window.print(); })
+            .catch(function () { cleanupRaster(); showToast('สร้างภาพไม่สำเร็จ จะพิมพ์แบบปกติแทน'); window.print(); });
+          return;
+        }
+        // On iOS Safari / Mobile touch browsers, hidden 1x1 iframe print often prints blank; use direct document print
+        if (prof !== 'desktop') {
+          window.print();
+          return;
+        }
+        printViaFrame();
       });
     }
     function triggerPrint() {
       if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
       renderOpts.test = false;
-      if (state.settings.printAsImage) { doPrint(); return; }
-      openPrintTab();
+      doPrint();
     }
     function triggerQuickPrint() {
       if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
       renderOpts.test = false; doPrint();
     }
     el.btnPrint.addEventListener('click', triggerPrint);
-        el.btnTestPrint.addEventListener('click', function () {
-      renderOpts.test = true; renderPreview(); openPrintTab();
+    el.btnTestPrint.addEventListener('click', function () {
+      renderOpts.test = true;
+      doPrint();
     });
+    if (el.btnOpenPrintTab) {
+      el.btnOpenPrintTab.addEventListener('click', function () {
+        if (!state.products.some(function (p) { return p.selected; })) { showToast('กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนพิมพ์'); return; }
+        renderOpts.test = false;
+        openPrintTab();
+      });
+    }
     window.addEventListener('afterprint', function () { cleanupRaster(); if (renderOpts.test) { renderOpts.test = false; renderPreview(); } });
 
     /* ============ Boot ============ */
